@@ -7,36 +7,44 @@ const MAIL = 'pedromiguel.b.alves@gmail.com', HUB = 'https://github.com/pedro-de
 
 const T = {
   en: {
-    up: '', title: 'Pedro Alves, full-stack developer', desc: 'Full-stack developer from Leiria, Portugal. I built a platform that more than 200 people use, and I make AI that asks before it acts.',
+    up: '', title: 'Pedro Alves, full-stack developer', desc: 'Full-stack developer in Leiria, Portugal. I built the internal platform at Construções Pragosa, used by more than 200 people.',
     skip: 'Skip to content', nav: ['Projects', 'Experience', 'About'], contact: 'Contact',
-    h1: [['Full-stack', 'y'], ['developer.'], ['I build AI that'], ['asks first.', 'g']],
-    intro: 'I’m Pedro, from Leiria, Portugal. More than 200 people work every day on the platform I built at my company. Now I’m doing the same with AI, with limits it can’t talk its way around.',
-    see: 'See my projects', alt: 'Pedro Alves, smiling, in a dark green hoodie', ask: 'An agent wants to', yes: 'Approve', no: 'Reject',
+    hi: 'Hi, I’m Pedro Alves', h1: ['Full-stack', 'developer'],
+    intro: ['I work at <b>Construções Pragosa</b>, where I built the company’s internal platform from scratch. It has around <b>20 apps</b> and more than <b>200 people</b> use it.', 'Before that I worked with .NET at Carfi Plastics. I’m based in Leiria, Portugal.'],
+    see: 'See my projects', alt: 'Pedro Alves, smiling, in a dark green hoodie',
     work: 'Projects',
-    fool: ['You play an AI agent that has already been tricked, and you try to rob a lamp shop. Every move runs twice, with my checks and without them.', 'attacks work without the checks', 'work with them', 'Play it', 'Code', 'Refunded without checks', 'Refunded with checks'],
-    az: ['I got tired of updating Azure DevOps by hand. Now I write one sentence, Azurito shows me everything it would change, and nothing is written until I confirm.', 'Try the demo', 'How it works', 'Close 214, it took 2 hours.', ['Story 210', 'New → Active'], ['Task 214', 'New → Active'], ['Task 214', 'Closed, 2 h'], 'Confirmed'],
-    plat: ['Company platform', 'people use it', 'apps, most built by me', 'All the company’s internal apps in one place, built from scratch. It has Microsoft sign-in, a separate login for people outside, and links to the ERP and other APIs. It’s private, so I can’t show it here.', 'Some jobs used to take', 'days', 'Now they take', 'under 1 hour'],
-    prop: ['Client proposal manager', 'It finds local businesses with weak websites, tests each one with Playwright and Lighthouse, and scores it. The client gets a private page with the new design and can comment on any part of it.', 'Your bakery', 'Fresh bread every morning', 'See the menu', 'Can this be bigger?', 'Love this photo'],
-    exp: 'Experience', jobs: [['Since April 2025', 'Software developer', 'Internal platform, from the database to the interface'], ['Dec 2024 to Mar 2025', '.NET full-stack developer', 'Carfi Plastics'], ['2021 to 2024', 'BSc in Computer Engineering', 'Instituto Politécnico de Leiria'], ['Feb to Dec 2020', 'Software engineering intern', 'Anhpis']],
-    kits: ['At work', 'In my own projects', 'Where I started'], kit: 'Tools',
-    about: 'About', me: ['I started with C# and .NET, and these days I write mostly TypeScript. I like taking something slow and annoying and turning it into something people are glad to use.', 'With AI, I care most about what happens after the model answers: what it’s allowed to do, how that gets checked, and who has the last word. I speak Portuguese and English (C1).'],
-    end: 'Want to talk about any of this?', mail: 'Send me an email', copy: 'Copy address', now: 'In Leiria it’s', made: 'I built this site with help from Claude Code.', src: 'See the code',
+    plat: ['Internal platform', 'All of Pragosa’s internal apps in one place.', 'I started it from scratch in 2025 and built most of the apps myself. Staff sign in with Microsoft, external users have their own login, and it connects to the company’s ERP and other APIs.', 'It’s internal, so there’s no public link.', 'Some jobs used to take', 'days', 'Now they take', 'under 1 hour'],
+    az: ['Updates Azure DevOps from one sentence.', 'I made it for myself. I write what I did, it works out which tasks to change, and I check the list before anything is saved.', 'Try the demo', 'How it works', 'Close 214, it took 2 hours.', ['Story 210', 'New → Active'], ['Task 214', 'New → Active'], ['Task 214', 'Closed, 2 h'], 'Saved'],
+    prop: ['Client proposal manager', 'Finds businesses with weak websites and prepares a proposal for them.', 'It tests each site with Playwright and Lighthouse and gives it a score. The client gets a private page with the new design and can leave comments on it.', 'Your bakery', 'Fresh bread every morning', 'See the menu', 'Can this be bigger?', 'Love this photo'],
+    fool: ['A browser game where you try to rob a lamp shop.', 'You control the shop’s support bot and use its tools against it. Each move runs in two copies of the shop, and only one of them checks what you’re doing. The code is open.', 'Play it', 'See the code', 'Refunded without checks', 'Refunded with checks'],
+    exp: 'Experience', jobs: [
+      ['Apr 2025 to now', 'Software developer', 'Construções Pragosa', 'I build and maintain the internal platform, from the database to the interface. Some tasks that took days now take under an hour.', 'TypeScript, Vue, Node.js, PostgreSQL, Docker'],
+      ['Dec 2024 to Mar 2025', '.NET full-stack developer', 'Carfi Plastics', 'I worked in a team on a web platform that keeps the company’s quotes in one place and automates manual steps.', 'C#, Razor Pages, JavaScript, SQL Server'],
+      ['Feb to Dec 2020', 'Software engineering intern', 'Anhpis', 'I built an app for managing service requests and moved a project from .NET Framework to .NET Core.', 'C#, Angular']],
+    edu: 'Education', studies: [['2021 to 2024', 'BSc in Computer Engineering', 'Instituto Politécnico de Leiria'], ['2018 to 2021', 'Technical diploma (TeSP) in Information Systems Programming', 'Instituto Politécnico de Leiria']],
+    kit: 'Tools',
+    about: 'About', me: ['I started out with C# and Angular in 2020. These days I write mostly TypeScript, on the front end and the back end.', 'What I like most is taking a slow process and turning it into something people want to use. I also build with Claude Code, and in my own projects I’ve been trying out what AI can do inside real tools.', 'I speak Portuguese and English (C1).'],
+    end: 'Get in touch', write: 'Write to me in English or Portuguese.', copy: 'Copy address', now: 'It’s', where: 'in Leiria.', made: 'I built this site with help from Claude Code.', src: 'See the code',
   },
   pt: {
-    up: '../', title: 'Pedro Alves, programador full-stack', desc: 'Programador full-stack em Leiria. Fiz uma plataforma que mais de 200 pessoas usam, e faço IA que pergunta antes de agir.',
+    up: '../', title: 'Pedro Alves, programador full-stack', desc: 'Programador full-stack em Leiria. Fiz a plataforma interna da Construções Pragosa, usada por mais de 200 pessoas.',
     skip: 'Saltar para o conteúdo', nav: ['Projetos', 'Experiência', 'Sobre mim'], contact: 'Contacto',
-    h1: [['Programador'], ['full-stack.', 'y'], ['Faço IA que'], ['pergunta primeiro.', 'g']],
-    intro: 'Sou o Pedro, de Leiria. Mais de 200 pessoas trabalham todos os dias na plataforma que fiz na minha empresa. Agora faço o mesmo com IA, com limites que ela não consegue contornar com conversa.',
-    see: 'Ver os projetos', alt: 'Pedro Alves, a sorrir, com uma camisola verde-escura', ask: 'Um agente quer', yes: 'Aprovar', no: 'Recusar',
+    hi: 'Olá, sou o Pedro Alves', h1: ['Programador', 'full-stack'],
+    intro: ['Trabalho na <b>Construções Pragosa</b>, onde fiz de raiz a plataforma interna da empresa. Tem cerca de <b>20 aplicações</b> e é usada por mais de <b>200 pessoas</b>.', 'Antes disso trabalhei com .NET na Carfi Plastics. Estou em Leiria.'],
+    see: 'Ver os projetos', alt: 'Pedro Alves, a sorrir, com uma camisola verde-escura',
     work: 'Projetos',
-    fool: ['És um agente de IA que já foi enganado e tentas roubar uma loja de candeeiros. Cada jogada corre duas vezes, com as minhas verificações e sem elas.', 'ataques resultam sem as verificações', 'resultam com elas', 'Jogar (em inglês)', 'Código', 'Devolvido sem verificações', 'Devolvido com verificações'],
-    az: ['Fartei-me de atualizar o Azure DevOps à mão. Agora escrevo uma frase, o Azurito mostra-me tudo o que ia mudar, e nada fica escrito sem eu confirmar.', 'Experimentar', 'Como funciona', 'Fecha a 214, demorou 2 horas.', ['Story 210', 'New → Active'], ['Task 214', 'New → Active'], ['Task 214', 'Closed, 2 h'], 'Confirmado'],
-    plat: ['Plataforma da empresa', 'pessoas usam-na', 'aplicações, quase todas minhas', 'Todas as aplicações internas da empresa num só sítio, feito de raiz. Tem entrada com a conta Microsoft, login próprio para quem é de fora e ligação ao ERP e a outras APIs. É privada, por isso não a posso mostrar aqui.', 'Há trabalhos que demoravam', 'dias', 'Agora demoram', 'menos de 1 hora'],
-    prop: ['Gestor de propostas', 'Encontra negócios locais com sites fracos, testa cada um com Playwright e Lighthouse e dá-lhe uma nota. O cliente recebe uma página privada com o novo design e pode comentar qualquer parte.', 'A tua padaria', 'Pão fresco todas as manhãs', 'Ver a ementa', 'Dá para ser maior?', 'Adoro esta foto'],
-    exp: 'Experiência', jobs: [['Desde abril de 2025', 'Programador informático', 'Plataforma interna, da base de dados à interface'], ['Dez. 2024 a mar. 2025', 'Programador full-stack .NET', 'Carfi Plastics'], ['2021 a 2024', 'Licenciatura em Engenharia Informática', 'Instituto Politécnico de Leiria'], ['Fev. a dez. 2020', 'Estágio em engenharia de software', 'Anhpis']],
-    kits: ['No trabalho', 'Nos meus projetos', 'Por onde comecei'], kit: 'Ferramentas',
-    about: 'Sobre mim', me: ['Comecei com C# e .NET, e hoje escrevo quase tudo em TypeScript. Gosto de pegar numa coisa lenta e chata e transformá-la em algo que as pessoas usam com gosto.', 'Na IA, o que mais me interessa é o que acontece depois de o modelo responder: o que pode fazer, como isso é verificado e quem tem a última palavra. Falo português e inglês (C1).'],
-    end: 'Queres falar sobre alguma destas coisas?', mail: 'Enviar email', copy: 'Copiar endereço', now: 'Em Leiria são', made: 'Fiz este site com a ajuda do Claude Code.', src: 'Ver o código',
+    plat: ['Plataforma interna', 'Todas as aplicações internas da Pragosa num só sítio.', 'Comecei-a de raiz em 2025 e fiz a maior parte das aplicações. Os colaboradores entram com a conta Microsoft, os utilizadores externos têm login próprio, e está ligada ao ERP da empresa e a outras APIs.', 'É interna, por isso não tem link público.', 'Há trabalhos que demoravam', 'dias', 'Agora demoram', 'menos de 1 hora'],
+    az: ['Atualiza o Azure DevOps a partir de uma frase.', 'Fi-lo para mim. Escrevo o que fiz, ele descobre que tarefas tem de mudar, e eu vejo a lista antes de alguma coisa ser guardada.', 'Experimentar', 'Como funciona', 'Fecha a 214, demorou 2 horas.', ['Story 210', 'New → Active'], ['Task 214', 'New → Active'], ['Task 214', 'Closed, 2 h'], 'Guardado'],
+    prop: ['Gestor de propostas', 'Encontra negócios com sites fracos e prepara-lhes uma proposta.', 'Testa cada site com Playwright e Lighthouse e dá-lhe uma nota. O cliente recebe uma página privada com o novo design e pode deixar lá comentários.', 'A tua padaria', 'Pão fresco todas as manhãs', 'Ver a ementa', 'Dá para ser maior?', 'Adoro esta foto'],
+    fool: ['Um jogo no browser em que tentas roubar uma loja de candeeiros.', 'Controlas o bot de apoio da loja e usas as ferramentas dele contra ela. Cada jogada corre em duas cópias da loja, e só uma verifica o que estás a fazer. O código é aberto.', 'Jogar (em inglês)', 'Ver o código', 'Devolvido sem verificações', 'Devolvido com verificações'],
+    exp: 'Experiência', jobs: [
+      ['Abr. 2025 até hoje', 'Programador informático', 'Construções Pragosa', 'Construo e mantenho a plataforma interna, da base de dados à interface. Algumas tarefas que demoravam dias fazem-se agora em menos de uma hora.', 'TypeScript, Vue, Node.js, PostgreSQL, Docker'],
+      ['Dez. 2024 a mar. 2025', 'Programador full-stack .NET', 'Carfi Plastics', 'Trabalhei em equipa numa plataforma web que junta os orçamentos da empresa num só sítio e automatiza passos manuais.', 'C#, Razor Pages, JavaScript, SQL Server'],
+      ['Fev. a dez. 2020', 'Estágio em engenharia de software', 'Anhpis', 'Fiz uma aplicação de gestão de assistências e passei um projeto de .NET Framework para .NET Core.', 'C#, Angular']],
+    edu: 'Formação', studies: [['2021 a 2024', 'Licenciatura em Engenharia Informática', 'Instituto Politécnico de Leiria'], ['2018 a 2021', 'TeSP de Programação de Sistemas de Informação', 'Instituto Politécnico de Leiria']],
+    kit: 'Ferramentas',
+    about: 'Sobre mim', me: ['Comecei em 2020 com C# e Angular. Hoje escrevo sobretudo TypeScript, no frontend e no backend.', 'O que mais gosto é de pegar num processo lento e transformá-lo em algo que as pessoas queiram usar. Também construo com o Claude Code e, nos meus projetos, tenho experimentado o que a IA consegue fazer dentro de ferramentas a sério.', 'Falo português e inglês (C1).'],
+    end: 'Fala comigo', write: 'Escreve-me em português ou em inglês.', copy: 'Copiar endereço', now: 'São', where: 'em Leiria.', made: 'Fiz este site com a ajuda do Claude Code.', src: 'Ver o código',
   },
 };
 
@@ -87,9 +95,10 @@ const head = (l, page, title, desc) => { const t = T[l], f = page === 'home' ? '
 <header class="nav"><a class="me" href="${page === 'home' ? '#main' : 'index.html'}"><img src="${t.up}img/pedro.jpg" alt="" width="34" height="34"><span>Pedro Alves</span></a><nav class="links" aria-label="Menu">${['#work', '#experience', '#about'].map((h, i) => `<a href="${to(h)}">${t.nav[i]}</a>`).join('')}</nav><div class="right"><div class="lang">${['pt', 'en'].map(x => x === l ? `<span aria-current="true">${x.toUpperCase()}</span>` : `<a href="${l === 'pt' ? '../' : 'pt/'}${f}" lang="${x}" hreflang="${x}" data-lang="${x}" aria-label="${x === 'pt' ? 'Português' : 'English'}">${x.toUpperCase()}</a>`).join('')}</div><a class="btn" href="#contact">${t.contact}</a></div></header>
 <main id="main">`; };
 const foot = l => { const t = T[l]; return `</main>
-<footer class="end" id="contact"><div class="row"><h2>${t.end}</h2><div class="acts"><a class="btn" href="mailto:${MAIL}">${t.mail}</a><button class="btn line" id="copy" type="button">${t.copy}</button><a class="btn line" href="${HUB}">${icon('GitHub')}GitHub</a></div></div><p class="fine"><span hidden>${t.now} <span id="clock"></span>.</span> ${t.made} <a href="${HUB}/pedro-dev-alves.github.io">${t.src}</a></p><div class="word" aria-hidden="true">Pedro Alves</div></footer>
+<footer class="end" id="contact"><h2>${t.end}</h2><a class="mail" href="mailto:${MAIL}">pedromiguel.b.alves<wbr>@gmail.com</a><div class="row"><p>${t.write}</p><div class="acts"><button class="btn" id="copy" type="button">${t.copy}</button><a class="btn line" href="${HUB}">${icon('GitHub')}GitHub</a></div></div><div class="word" aria-hidden="true">Pedro Alves</div><p class="fine"><span hidden>${t.now} <span id="clock"></span> ${t.where}</span> ${t.made} <a href="${HUB}/pedro-dev-alves.github.io">${t.src}</a></p></footer>
 `; };
 const tools = names => names.map(n => `<li>${icons[n] ? icon(n) : ''}${n}</li>`).join('');
+const tags = s => `<ul class="tags">${s.split(', ').map(x => `<li>${x}</li>`).join('')}</ul>`;
 const code = (s, c = '') => `<code${c && ` class="${c}"`}>${s}</code>`;
 
 mkdirSync('pt', { recursive: true });
@@ -97,22 +106,24 @@ for (const l of ['en', 'pt']) {
   const t = T[l], c = CASE[l], out = l === 'pt' ? 'pt/' : '';
   const body = c.body.replace(/(<div class="block"><h2>.*?<\/h2>)([\s\S]*?)<\/div>(?=\n<div class="block">|$)/g, '$1<div class="prose">$2</div></div>').replace('<ol>', '<ol class="flow">').replace(' style="margin-top:16px"', ' class="gap"');
   writeFileSync(out + 'index.html', `${head(l, 'home', t.title, t.desc)}
-<div class="hero"><div class="say1"><h1>${t.h1.map(([s, k], i) => `<span${k ? ` class="${k}"` : ''} style="--i:${i}">${s}</span>`).join(' ')}</h1><p>${t.intro}</p><div class="acts"><a class="btn" href="#work">${t.see}</a><a class="btn line" href="${HUB}">${icon('GitHub')}GitHub</a></div></div>
-<div class="face"><img src="${t.up}img/pedro.jpg" alt="${t.alt}" width="447" height="593"><div class="ask" id="ask"><div aria-live="polite"><small>${t.ask}</small><b></b><p></p></div><div class="two"><button class="btn yes" type="button">${t.yes}</button><button class="btn no" type="button">${t.no}</button></div></div></div></div>
-<section class="work" id="work"><h2 class="b">${t.work}</h2><div class="projects">
-<article class="card"><div class="txt"><h3>Fool the agent</h3><p class="tech">TypeScript, Node.js, Claude</p><p>${t.fool[0]}</p><div class="big"><div><b class="o">16/16</b>${t.fool[1]}</div><div><b>0/16</b>${t.fool[2]}</div></div><div class="acts"><a class="btn" href="${FOOL}">${t.fool[3]}</a><a class="btn line" href="${HUB}/fool-the-agent">${icon('GitHub')}${t.fool[4]}</a></div></div>
-<div class="art"><div class="duel" aria-hidden="true"><div class="a"><small>${t.fool[5]}</small><strong>€189</strong><div class="log">${code('refund €47.25').repeat(4)}</div></div><div class="b"><small>${t.fool[6]}</small><strong>€47</strong><div class="log">${code('refund €47.25') + code('refund €47.25', 'x').repeat(3)}</div></div></div></div></article>
-<article class="card flip" style="--c:var(--blue)"><div class="txt"><h3>Azurito</h3><p class="tech">Next.js, TypeScript, SQLite, Claude</p><p>${t.az[0]}</p><div class="acts"><a class="btn" href="azurito.html#demo">${t.az[1]}</a><a class="btn line" href="azurito.html">${t.az[2]}</a></div></div>
-<div class="art"><div class="say" aria-hidden="true"><div class="q">${t.az[3]}</div><ul>${t.az.slice(4, 7).map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul><div class="done">${t.az[7]}</div></div></div></article>
-<article class="card half" style="--c:var(--wait)"><div class="txt"><h3>${t.plat[0]}</h3><p class="tech">Vue, TypeScript, Node.js, PostgreSQL, Docker</p><div class="big"><div><b>200+</b>${t.plat[1]}</div><div><b>~20</b>${t.plat[2]}</div></div><p>${t.plat[3]}</p></div>
+<div class="hero"><div class="say1"><p class="hi">${t.hi}</p><h1>${t.h1.map((s, i) => `<span><i style="--i:${i}"${s.toLowerCase() === 'full-stack' ? ' class="y"' : ''}>${s}</i></span>`).join(' ')}</h1>${t.intro.map(p => `<p>${p}</p>`).join('')}<div class="acts"><a class="btn" href="#work">${t.see}</a><a class="btn line" href="${HUB}">${icon('GitHub')}GitHub</a></div></div>
+<div class="face" id="face"><i style="--k:4;--c:var(--stop)"></i><i style="--k:3;--c:var(--blue)"></i><i style="--k:2;--c:var(--go)"></i><i style="--k:1;--c:var(--wait)"></i><img src="${t.up}img/pedro.jpg" alt="${t.alt}" width="447" height="593"></div></div>
+<section class="work" id="work"><h2>${t.work}</h2><div class="projects">
+<article class="card" style="--c:var(--wait)"><div class="txt"><h3>${t.plat[0]}</h3><p class="one">${t.plat[1]}</p><p>${t.plat[2]}</p>${tags('Vue, TypeScript, Node.js, PostgreSQL, Docker')}<p class="last">${t.plat[3]}</p></div>
 <div class="art"><div class="time"><p>${t.plat[4]} <b>${t.plat[5]}</b></p><i></i><p>${t.plat[6]} <b>${t.plat[7]}</b></p><i class="s"></i></div></div></article>
-<article class="card half" style="--c:var(--stop)"><div class="txt"><h3>${t.prop[0]}</h3><p class="tech">React, TypeScript, Supabase, Vercel</p><p>${t.prop[1]}</p></div>
-<div class="art"><div class="pins" aria-hidden="true"><div class="page"><div><small>${t.prop[2]}</small><b>${t.prop[3]}</b><u>${t.prop[4]}</u></div><svg viewBox="0 0 200 170"><rect width="200" height="170" rx="8" fill="#e9b27c"/><circle cx="152" cy="42" r="20" fill="#f9dca6"/><path d="M0 128h200v34a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#8a4a2b"/><path d="M34 128c-10-34 16-56 62-56s74 22 64 56z" fill="#b8693a"/><path d="M62 84l12 26M92 77l12 30M122 80l10 26" stroke="#f4cf9e" stroke-width="7" stroke-linecap="round"/></svg></div><span class="pin p1">${t.prop[5]}</span><span class="pin p2">${t.prop[6]}</span></div></div></article>
+<article class="card half" style="--c:var(--blue)"><div class="txt"><h3>Azurito</h3><p class="one">${t.az[0]}</p><p>${t.az[1]}</p>${tags('Next.js, TypeScript, SQLite, Claude')}<div class="acts"><a class="btn" href="azurito.html#demo">${t.az[2]}</a><a class="btn line" href="azurito.html">${t.az[3]}</a></div></div>
+<div class="art"><div class="say" aria-hidden="true"><div class="q">${t.az[4]}</div><ul>${t.az.slice(5, 8).map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul><div class="done">${t.az[8]}</div></div></div></article>
+<article class="card half" style="--c:var(--stop)"><div class="txt"><h3>${t.prop[0]}</h3><p class="one">${t.prop[1]}</p><p>${t.prop[2]}</p>${tags('React, TypeScript, Supabase, Vercel')}</div>
+<div class="art"><div class="pins" aria-hidden="true"><div class="page"><div><small>${t.prop[3]}</small><b>${t.prop[4]}</b><u>${t.prop[5]}</u></div><svg viewBox="0 0 200 170"><rect width="200" height="170" rx="8" fill="#e9b27c"/><circle cx="152" cy="42" r="20" fill="#f9dca6"/><path d="M0 128h200v34a8 8 0 0 1-8 8H8a8 8 0 0 1-8-8z" fill="#8a4a2b"/><path d="M34 128c-10-34 16-56 62-56s74 22 64 56z" fill="#b8693a"/><path d="M62 84l12 26M92 77l12 30M122 80l10 26" stroke="#f4cf9e" stroke-width="7" stroke-linecap="round"/></svg></div><span class="pin p1">${t.prop[6]}</span><span class="pin p2">${t.prop[7]}</span></div></div></article>
+<article class="card flip"><div class="txt"><h3>Fool the agent</h3><p class="one">${t.fool[0]}</p><p>${t.fool[1]}</p>${tags('TypeScript, Node.js, Claude')}<div class="acts"><a class="btn" href="${FOOL}">${t.fool[2]}</a><a class="btn line" href="${HUB}/fool-the-agent">${icon('GitHub')}${t.fool[3]}</a></div></div>
+<div class="art"><div class="duel" aria-hidden="true"><div class="a"><small>${t.fool[4]}</small><strong>€189</strong><div class="log">${code('refund €47.25').repeat(4)}</div></div><div class="b"><small>${t.fool[5]}</small><strong>€47</strong><div class="log">${code('refund €47.25') + code('refund €47.25', 'x').repeat(3)}</div></div></div></div></article>
 </div></section>
-<section class="exp" id="experience"><h2 class="y">${t.exp}</h2><ol>
-${t.jobs.map(([d, r, p]) => `<li><time>${d}</time><h3>${r}</h3><p>${p}</p></li>`).join('\n')}</ol></section>
-<section class="about" id="about"><h2 class="g">${t.about}</h2><div>${t.me.map(p => `<p>${p}</p>`).join('')}</div></section>
-<section class="kit"><h2 class="o">${t.kit}</h2><dl><dt>${t.kits[0]}</dt><dd><ul>${tools(['TypeScript', 'Vue', 'Node.js', 'PostgreSQL', 'Docker', 'Git'])}</ul></dd><dt>${t.kits[1]}</dt><dd><ul>${tools(['React', 'Next.js', 'SQLite', 'Supabase', 'Vitest', 'Claude'])}</ul></dd><dt>${t.kits[2]}</dt><dd><ul>${tools(['.NET', 'C#'])}</ul></dd></dl></section>
+<section class="exp" id="experience"><h2>${t.exp}</h2><ol>
+${t.jobs.map(([d, r, at, p, k]) => `<li><time>${d}</time><div><h3>${r}</h3><p class="at">${at}</p></div><div><p>${p}</p>${tags(k)}</div></li>`).join('\n')}</ol>
+<h2 class="sub">${t.edu}</h2><ol>
+${t.studies.map(([d, r, at]) => `<li class="study"><time>${d}</time><div><h3>${r}</h3><p class="at">${at}</p></div></li>`).join('\n')}</ol></section>
+<section class="kit"><h2>${t.kit}</h2><ul>${tools(['TypeScript', 'Vue', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'SQLite', 'Supabase', 'Docker', 'Git', 'C#', '.NET', 'Vitest', 'Claude'])}</ul></section>
+<section class="about" id="about"><h2>${t.about}</h2><div>${t.me.map(p => `<p>${p}</p>`).join('')}</div></section>
 ${foot(l)}</body></html>
 `);
   writeFileSync(out + 'azurito.html', `${head(l, 'azurito', c.title, c.lead)}
