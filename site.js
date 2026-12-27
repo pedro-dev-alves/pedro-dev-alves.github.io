@@ -16,7 +16,23 @@ addEventListener('DOMContentLoaded', () => {
   if (root.dataset.page.startsWith('home')) document.querySelectorAll('.hero,section,footer').forEach(x => spy.observe(x));
 
   const desk = $('#desk');
+  const runApps = () => { // Someone opens an app in the drawing, while it is on screen.
+    const apps = [...document.querySelectorAll('.apps i')]; let timer;
+    if (apps.length && !calm) new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(() => { const a = apps[Math.floor(Math.random() * apps.length)]; a.classList.add('on'); setTimeout(() => a.classList.remove('on'), 900); }, 380); }).observe($('.apps'));
+  };
+  runApps();
   if (!desk) return;
+
+  // Projects: the picture follows the row under the pointer or the keyboard.
+  const rows = [...document.querySelectorAll('#list > li')], q = $('.q'), text = q.textContent, steps = [...document.querySelectorAll('.say li,.saved')]; let turn = 0;
+  const type = async () => {
+    const me = ++turn, live = () => me === turn;
+    steps.forEach(x => { x.style.opacity = 0; }); q.textContent = '';
+    for (let i = 1; i <= text.length && live(); i++) { q.textContent = text.slice(0, i); await wait(24); }
+    for (const x of steps) { await wait(240); if (live()) x.style.opacity = ''; }
+  };
+  const show = r => { if (r.classList.contains('on')) return; rows.forEach(x => x.classList.toggle('on', x === r)); if (!calm && r.querySelector('.say')) type(); };
+  rows.forEach(r => { r.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') show(r); }); r.addEventListener('focusin', () => show(r)); });
   // The requests are tidy in the HTML. On load they start loose and tidy themselves up.
   const mess = $('#mess'), pills = [...desk.querySelectorAll('.pill')], states = pt ? ['Novo', 'Em curso', 'Feito'] : ['New', 'In progress', 'Done'];
   const count = () => { const n = pills.filter(p => p.dataset.s === '2').length; $('#done').textContent = n; desk.style.setProperty('--done', n / pills.length); };
@@ -26,8 +42,4 @@ addEventListener('DOMContentLoaded', () => {
   mess.onclick = () => { clearTimeout(auto); set(!desk.classList.contains('tidy')); };
   if (calm) return;
   set(false); auto = setTimeout(() => set(true), 1700);
-
-  // Someone opens an app in the diagram, while it is on screen.
-  const apps = [...document.querySelectorAll('.apps i')]; let timer;
-  new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(() => { const a = apps[Math.floor(Math.random() * apps.length)]; a.classList.add('on'); setTimeout(() => a.classList.remove('on'), 900); }, 380); }).observe($('.apps'));
 });

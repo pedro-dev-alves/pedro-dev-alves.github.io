@@ -14,6 +14,9 @@ const T = {
     see: 'See my projects', desk: { name: 'Requests', tidy: 'Tidy up', mess: 'Mess it up', count: 'done', label: 'Four loose requests that turn into a tidy list', states: ['New', 'In progress', 'Done'],
       items: [['mail', 'Laptop for our new colleague', 'Marta', 'Hi! Did anyone order the laptop for our new colleague?', 1], ['xls', 'Broken chair in room 2', 'Rui', 'requests_FINAL_v3.xlsx', 0], ['slip', 'Printer on the 2nd floor', 'Inês', 'printer 2nd floor!! ask Inês', 2], ['chat', 'Access to the shared folder', 'Tiago', 'Still can’t open the folder...', 0]] },
     work: 'Projects',
+    more: 'See project', next: 'Next project', all: 'All projects',
+    short: { platform: 'Around 20 apps that more than 200 people use at work.', proposals: 'Scores weak websites and prepares a proposal for the owner.', azurito: 'I say what I did in one sentence and it updates Azure DevOps.', fool: 'Trick a support bot and try to rob the shop.' },
+    chat: ['Close 214, it took 2 hours.', ['Story 210', 'New → Active'], ['Task 214', 'New → Active'], ['Task 214', 'Closed, 2 h'], 'Saved'],
     ask: ['The problem', 'What I decided', 'How it turned out'],
     plat: ['Internal platform', 'All of Pragosa’s internal apps in one place.', 'I started it from scratch in 2025 and built most of the apps myself, from the database to the interface.', 'Made for work', ['The company needed its internal tools in one place, for staff and for people outside.', 'One platform and one way in. The apps are Git submodules, they run in Docker, and the data stays connected to the ERP.', 'Around 20 apps and more than 200 users. Some tasks that took days now take under an hour.'], ['Staff', 'Microsoft account', 'External users', 'Their own login', 'Platform', 'around 20 apps', 'Database', 'PostgreSQL', 'Company ERP', 'Connected', 'Other services', 'Through APIs'], 'It’s internal, so this is a diagram and not a screenshot.'],
     prop: ['Client proposal manager', 'Finds businesses with weak websites and prepares a proposal for each one.', 'It opens every site on a phone-sized screen, tests it with Lighthouse and turns what it finds into a score.', 'Personal project', ['Doing this by hand means opening site after site and explaining to each business what’s wrong with theirs.', 'The score always shows where it came from: how much a new site would help, signs that business is good, and a way to write to them.', 'Each client gets a private page with the new design and can leave comments right on it.'], 'The proposal manager showing the analysis of an invented bakery’s website: score 72, Lighthouse 63 and a list of problems. The app is in Portuguese.', 'The real app, in Portuguese, with invented businesses.'],
@@ -36,6 +39,9 @@ const T = {
     see: 'Ver os projetos', desk: { name: 'Pedidos', tidy: 'Arrumar', mess: 'Desarrumar', count: 'feitos', label: 'Quatro pedidos soltos que se transformam numa lista arrumada', states: ['Novo', 'Em curso', 'Feito'],
       items: [['mail', 'Portátil para a nova colega', 'Marta', 'Olá! Alguém já pediu o portátil para a nova colega?', 1], ['xls', 'Cadeira partida na sala 2', 'Rui', 'pedidos_FINAL_v3.xlsx', 0], ['slip', 'Impressora do 2.º piso', 'Inês', 'impressora 2.º piso!! falar com a Inês', 2], ['chat', 'Acesso à pasta partilhada', 'Tiago', 'Continuo sem abrir a pasta...', 0]] },
     work: 'Projetos',
+    more: 'Ver projeto', next: 'Projeto seguinte', all: 'Todos os projetos',
+    short: { platform: 'Cerca de 20 aplicações que mais de 200 pessoas usam no trabalho.', proposals: 'Dá nota a sites fracos e prepara a proposta para o dono.', azurito: 'Digo numa frase o que fiz e ele atualiza o Azure DevOps.', fool: 'Engana o bot de apoio e tenta roubar a loja.' },
+    chat: ['Fecha a 214, demorou 2 horas.', ['Story 210', 'New → Active'], ['Task 214', 'New → Active'], ['Task 214', 'Closed, 2 h'], 'Guardado'],
     ask: ['O problema', 'O que decidi', 'Como ficou'],
     plat: ['Plataforma interna', 'Todas as aplicações internas da Pragosa num só sítio.', 'Comecei-a de raiz em 2025 e fiz a maior parte das aplicações, da base de dados à interface.', 'Feita no trabalho', ['A empresa precisava de ter as ferramentas internas num só sítio, para os colaboradores e para quem é de fora.', 'Uma só plataforma e uma só entrada. As aplicações são submódulos do Git, correm em Docker e os dados continuam ligados ao ERP.', 'Cerca de 20 aplicações e mais de 200 utilizadores. Algumas tarefas que demoravam dias fazem-se agora em menos de uma hora.'], ['Colaboradores', 'Conta Microsoft', 'Utilizadores externos', 'Login próprio', 'Plataforma', 'cerca de 20 aplicações', 'Base de dados', 'PostgreSQL', 'ERP da empresa', 'Ligado', 'Outros serviços', 'Por API'], 'É interna, por isso mostro um esquema e não um ecrã.'],
     prop: ['Gestor de propostas', 'Encontra negócios com sites fracos e prepara uma proposta para cada um.', 'Abre cada site em formato de telemóvel, testa-o com o Lighthouse e transforma o que encontra numa nota.', 'Projeto pessoal', ['À mão, isto é abrir site atrás de site e explicar a cada negócio o que está mal no dele.', 'A nota mostra sempre de onde vem: o que um site novo melhorava, os sinais de que o negócio corre bem e se dá para lhe escrever.', 'Cada cliente recebe uma página privada com o novo design e pode deixar lá comentários.'], 'O gestor de propostas com a análise do site de uma padaria inventada: nota 72, Lighthouse 63 e a lista de problemas.', 'A app verdadeira, com negócios inventados.'],
@@ -77,7 +83,7 @@ const CASE = {
 <div class="block"><h2>O que ainda lhe falta</h2><p>Ainda não sei com que frequência ele me percebe. Os testes cobrem as regras, não o modelo. A seguir quero ter um conjunto fixo de pedidos com as respostas certas, para comparar modelos.</p><p>Também só corre no meu computador, para uma pessoa. Para uma equipa, precisava primeiro de logins e permissões a sério.</p></div>` },
 };
 
-const head = (l, page, title, desc) => { const t = T[l], f = page === 'home' ? 'index.html' : 'azurito.html', url = x => SITE + (x === 'pt' ? 'pt/' : '') + (page === 'home' ? '' : f), to = h => (page === 'home' ? '' : 'index.html') + h; return `<!DOCTYPE html>
+const head = (l, page, title, desc) => { const t = T[l], f = page === 'home' ? 'index.html' : page + '.html', url = x => SITE + (x === 'pt' ? 'pt/' : '') + (page === 'home' ? '' : f), to = h => (page === 'home' ? '' : 'index.html') + h; return `<!DOCTYPE html>
 <html lang="${l === 'pt' ? 'pt-PT' : 'en'}" data-page="${page}-${l}">
 <head>
 <meta charset="utf-8">
@@ -115,11 +121,20 @@ const desk = d => `<div class="desk tidy" id="desk" aria-label="${d.label}" role
 const demo = c => `<div class="panel"><div class="bar"><div><h${c.h}>${c.demo[0]}</h${c.h}><p>${c.demo[1]}</p></div><button class="link" id="reset" type="button">${c.demo[2]}</button></div>
 <div class="cols"><div class="col"><h${c.h + 1}>${c.demo[3]}</h${c.h + 1}><div class="reqs" id="reqs"></div></div><div class="col"><h${c.h + 1}>${c.demo[4]}</h${c.h + 1}><div class="out" id="out" aria-live="polite"></div></div><div class="col last"><h${c.h + 1}>${c.demo[5]}</h${c.h + 1}><ul class="board" id="board"></ul></div></div></div>`;
 // One chapter per project: what it is, the product itself, then the thinking behind it.
-const chapter = (t, id, p, tech, colour, links, stage, note) => `<article class="proj" id="${id}" style="--c:var(--${colour})"><header><div><p class="kind">${p[3]}</p><h3>${p[0]}</h3></div><div><p class="one">${p[1]}</p><p>${p[2]}</p>${tags(tech)}${links ? `<div class="acts">${links}</div>` : ''}</div></header>
+const chapter = (t, id, p, tech, colour, links, stage, note) => `<article class="proj solo" id="${id}" style="--c:var(--${colour})"><header><div><p class="kind">${p[3]}</p><h1>${p[0]}</h1></div><div><p class="one">${p[1]}</p><p>${p[2]}</p>${tags(tech)}${links ? `<div class="acts">${links}</div>` : ''}</div></header>
 <div class="stage ${id}">${stage}</div>${note ? `<p class="note2">${note}</p>` : ''}
 <dl class="why">${p[4].map((x, i) => `<div><dt>${t.ask[i]}</dt><dd>${x}</dd></div>`).join('')}</dl></article>`;
 const node = (a, b) => `<div class="node"><b>${a}</b><span>${b}</span></div>`;
 const map = m => `<div class="map"><div class="side in">${node(m[0], m[1])}${node(m[2], m[3])}</div><div class="hub"><b>${m[4]}</b><span>${m[5]}</span><div class="apps" aria-hidden="true">${'<i></i>'.repeat(20)}</div></div><div class="side outs">${node(m[6], m[7])}${node(m[8], m[9])}${node(m[10], m[11])}</div></div>`;
+
+const ORDER = ['platform', 'proposals', 'azurito', 'fool'], KEY = { platform: 'plat', proposals: 'prop', azurito: 'az', fool: 'fool' }, COLOUR = { platform: 'wait', proposals: 'go', azurito: 'blue', fool: 'stop' };
+const preview = (t, id) => ({
+  platform: `<div class="hub"><b>${t.plat[5][4]}</b><span>${t.plat[5][5]}</span><div class="apps">${'<i></i>'.repeat(20)}</div></div>`,
+  proposals: `<img src="${t.up}img/propostas.webp" alt="" width="2504" height="1280">`,
+  azurito: `<div class="say"><div class="q">${t.chat[0]}</div><ul>${t.chat.slice(1, 4).map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul><div class="saved">${t.chat[4]}</div></div>`,
+  fool: `<img src="${t.up}img/jogo.webp" alt="" width="2352" height="1320">`,
+})[id];
+const next = (t, id) => { const n = ORDER[(ORDER.indexOf(id) + 1) % 4]; return `<nav class="next" aria-label="${t.next}"><a href="index.html#work">${t.all}</a><a class="big" href="${n}.html" style="--c:var(--${COLOUR[n]})"><span>${t.next}</span><b>${t[KEY[n]][0]}</b></a></nav>`; };
 
 mkdirSync('pt', { recursive: true });
 for (const l of ['en', 'pt']) {
@@ -129,10 +144,7 @@ for (const l of ['en', 'pt']) {
 <div class="hero"><div class="say1"><p class="hi">${t.hi}</p><h1>${t.h1.map((s, i) => `<span><i style="--i:${i}"${s.toLowerCase() === 'full-stack' ? ' class="y"' : ''}>${s}</i></span>`).join(' ')}</h1>${t.intro.map(p => `<p>${p}</p>`).join('')}<div class="acts"><a class="btn" href="#work">${t.see}</a><a class="btn line" href="${HUB}">${icon('GitHub')}GitHub</a></div></div>
 ${desk(t.desk)}</div>
 <section class="work" id="work"><h2>${t.work}</h2>
-${chapter(t, 'platform', t.plat, 'Vue, TypeScript, Node.js, PostgreSQL, Docker', 'wait', '', map(t.plat[5]), t.plat[6])}
-${chapter(t, 'proposals', t.prop, 'React, TypeScript, Supabase, Playwright, Vercel', 'go', '', `<img src="${t.up}img/propostas.webp" alt="${t.prop[5]}" width="2504" height="1280" loading="lazy">`, t.prop[6])}
-${chapter(t, 'azurito', t.az, 'Next.js, TypeScript, SQLite, Claude', 'blue', `<a class="btn" href="azurito.html">${t.az[5]}</a>`, demo({ ...c, h: 4 }))}
-${chapter(t, 'fool', t.fool, 'TypeScript, Node.js, Claude', 'stop', `<a class="btn" href="${FOOL}">${t.fool[5]}</a><a class="btn line" href="${HUB}/fool-the-agent">${icon('GitHub')}${t.fool[6]}</a>`, `<a href="${FOOL}" aria-label="${t.fool[5]}"><img src="${t.up}img/jogo.webp" alt="${t.fool[7]}" width="2352" height="1320" loading="lazy"></a>`)}
+<ol class="list" id="list">${ORDER.map((id, i) => `<li${i ? '' : ' class="on"'} style="--c:var(--${COLOUR[id]})"><a href="${id}.html"><div class="what"><h3>${t[KEY[id]][0]}</h3><p>${t.short[id]}</p><span class="go">${t.more}</span></div><div class="pv ${id}" aria-hidden="true">${preview(t, id)}</div></a></li>`).join('\n')}</ol>
 </section>
 <section class="split" id="experience"><h2>${t.exp}</h2><ol class="jobs">
 ${t.jobs.map(([d, r, at, p, k]) => `<li><time>${d}</time><div><h3>${r}</h3><p class="at">${at}</p></div><div><p>${p}</p>${tags(k)}</div></li>`).join('\n')}</ol></section>
@@ -140,15 +152,25 @@ ${t.jobs.map(([d, r, at, p, k]) => `<li><time>${d}</time><div><h3>${r}</h3><p cl
 ${t.studies.map(([d, r, at]) => `<li class="study"><time>${d}</time><div><h3>${r}</h3><p class="at">${at}</p></div></li>`).join('\n')}</ol></section>
 <section class="split"><h2>${t.kit}</h2><ul class="kit">${tools(['TypeScript', 'Vue', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'SQLite', 'Supabase', 'Docker', 'Git', 'C# / .NET', 'Vitest', 'Claude'])}</ul></section>
 <section class="split" id="about"><h2>${t.about}</h2><div class="about">${t.me.map(p => `<p>${p}</p>`).join('')}</div></section>
-${foot(l)}<script src="${t.up}demo.js"></script>
-</body></html>
+${foot(l)}</body></html>
+`);
+  const pages = {
+    platform: chapter(t, 'platform', t.plat, 'Vue, TypeScript, Node.js, PostgreSQL, Docker', 'wait', '', map(t.plat[5]), t.plat[6]),
+    proposals: chapter(t, 'proposals', t.prop, 'React, TypeScript, Supabase, Playwright, Vercel', 'go', '', `<img src="${t.up}img/propostas.webp" alt="${t.prop[5]}" width="2504" height="1280">`, t.prop[6]),
+    fool: chapter(t, 'fool', t.fool, 'TypeScript, Node.js, Claude', 'stop', `<a class="btn" href="${FOOL}">${t.fool[5]}</a><a class="btn line" href="${HUB}/fool-the-agent">${icon('GitHub')}${t.fool[6]}</a>`, `<a href="${FOOL}" aria-label="${t.fool[5]}"><img src="${t.up}img/jogo.webp" alt="${t.fool[7]}" width="2352" height="1320"></a>`),
+  };
+  for (const [id, html] of Object.entries(pages)) writeFileSync(`${out}${id}.html`, `${head(l, id, `${t[KEY[id]][0]}, Pedro Alves`, t.short[id])}
+${html}
+${next(t, id)}
+${foot(l)}</body></html>
 `);
   writeFileSync(out + 'azurito.html', `${head(l, 'azurito', c.title, c.lead)}
 <div class="case"><h1>${c.title}</h1><p class="lead">${c.lead}</p></div>
 <div class="demo" id="demo">${demo({ ...c, h: 2 })}</div>
 <div class="blocks">${body}</div>
+${next(t, 'azurito')}
 ${foot(l)}<script src="${t.up}demo.js"></script>
 </body></html>
 `);
 }
-console.log('4 pages written');
+console.log('10 pages written');
