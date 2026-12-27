@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Pedro Alves, full-stack developer building AI tools</title>
+<meta name="description" content="Full-stack developer in Portugal. I build web apps and AI tools that take repetitive work off people’s hands.">
+<meta property="og:title" content="Pedro Alves, full-stack developer building AI tools">
+<meta property="og:description" content="Full-stack developer in Portugal. I build web apps and AI tools that take repetitive work off people’s hands.">
+<meta name="theme-color" content="#f3f6f6">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="name" href="index.html">Pedro Alves</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav></div></header>
+<main id="main">
+<div class="hero"><div class="wrap row"><h1>I build software that takes over the repetitive work.</h1><div><p class="lead">I’m a full-stack developer in Portugal. More than 200 people use the internal platform I created at work, and I now build AI tools that ask before they act.</p><div class="acts"><a class="btn" href="https://pedro-dev-alves.github.io/fool-the-agent/">Play Fool the agent</a><a class="btn alt" href="azurito.html">Read the Azurito case</a></div></div></div></div>
+<div class="demo" id="demo"><div class="wrap"><div class="panel">
+<div class="bar"><div><h2>Try Azurito, my assistant for Azure DevOps</h2><p>Scripted demo with invented data. No AI model is called here.</p></div><button class="link" id="reset" type="button">Start over</button></div>
+<div class="cols"><div class="col"><h3>Ask for something</h3><div class="reqs" id="reqs"></div></div><div class="col"><h3>Check the proposal</h3><div class="out" id="out" aria-live="polite"></div></div><div class="col"><h3>Board</h3><ul class="board" id="board"></ul></div></div>
+<noscript><p style="padding:20px">The demo needs JavaScript. The case study explains the same flow.</p></noscript>
+</div></div></div>
+<section class="white work" id="work"><div class="wrap"><h2>Work</h2>
+<article class="job"><div><h3><a href="https://pedro-dev-alves.github.io/fool-the-agent/">Fool the agent</a></h3><p class="stack">TypeScript, Node.js, Claude</p></div><div><p>What can an AI agent still do once it’s been fooled? You play the fooled agent of a small shop. Every move runs in two copies of it, and only one has a gate that checks each action.</p><p>With the agent doing exactly what the attacker wants, all 16 test attacks do damage without the gate and none do with it. <a href="https://github.com/pedro-dev-alves/fool-the-agent">Read the code</a></p></div></article>
+<article class="job"><div><h3>Internal web platform</h3><p class="stack">Vue, TypeScript, Node.js, PostgreSQL, Docker</p></div><div><p>At my current company I built the internal platform from scratch. It holds around 20 apps, most of them developed by me, and more than 200 people use it. Some tasks that took days now take under an hour.</p><p>Employees sign in with Microsoft and external users have their own login. The apps connect to external APIs and to the company’s ERP. The platform is private, so I can’t show it here, but I’m happy to talk through how it’s built.</p></div></article>
+<article class="job"><div><h3><a href="azurito.html">Azurito</a></h3><p class="stack">Next.js, TypeScript, SQLite, Claude</p></div><div><p>An assistant that turns a plain sentence into changes in Azure DevOps. The model suggests, the server checks the suggestion against the team’s rules, and nothing is written until I confirm.</p><p><a href="azurito.html">How it works and what I’d change</a></p></div></article>
+<article class="job"><div><h3>Client proposal manager</h3><p class="stack">React, TypeScript, Supabase, Vercel</p></div><div><p>A web app for finding local businesses that need a better website. It audits their current site with Playwright and Lighthouse, scores each lead, and publishes a private proposal page where the client can comment on any part of the design.</p></div></article>
+</div></section>
+<section id="about"><div class="wrap about"><h2>About</h2><div><p>I started with C# and .NET and now work mostly in TypeScript. What I like most is finding a slow, manual process and replacing it with something people actually want to use.</p><p style="margin-top:14px">AI is where I’m heading. I use Claude Code to build, and I’m most interested in what happens after the model answers: what it’s allowed to do, how its output is checked, and who has the last word.</p>
+<dl><dt>Since April 2025</dt><dd>Software Developer, internal platform</dd><dt>2024 to 2025</dt><dd>.NET Full-Stack Developer, Carfi Plastics</dd><dt>2020</dt><dd>Software Engineering Intern, Anhpis</dd><dt>2021 to 2024</dt><dd>BSc in Computer Engineering, Instituto Politécnico de Leiria</dd><dt>Languages</dt><dd>Portuguese (native), English (C1)</dd></dl></div></div></section>
+<section class="contact" id="contact"><div class="wrap"><h2>Building something with AI? I’d like to hear about it.</h2><p>Write to me about an idea, a project, or anything on this page. My code is on <a href="https://github.com/pedro-dev-alves">GitHub</a>.</p><a class="mail" href="mailto:pedromiguel.b.alves@gmail.com">pedromiguel.b.alves@gmail.com</a></div></section>
+</main>
+<footer><div class="wrap">Pedro Alves, Leiria, Portugal</div></footer>
+<script src="demo.js"></script>
+</body></html>

@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azurito, an AI assistant that asks first | Pedro Alves</title>
+<meta name="description" content="How I built an assistant that turns plain sentences into Azure DevOps changes, with a person confirming every write.">
+<meta property="og:title" content="Azurito, an AI assistant that asks first | Pedro Alves">
+<meta property="og:description" content="How I built an assistant that turns plain sentences into Azure DevOps changes, with a person confirming every write.">
+<meta name="theme-color" content="#f3f6f6">
+<link rel="icon" href="favicon.svg">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header><div class="wrap"><a class="name" href="index.html">Pedro Alves</a><nav aria-label="Main"><a href="index.html#work">Work</a><a href="index.html#about">About</a><a href="index.html#contact">Contact</a></nav></div></header>
+<main id="main">
+<div class="case"><div class="wrap"><h1>Azurito, an AI assistant that asks before it writes</h1><p class="lead">It turns a sentence like “close 214, it took 2 hours” into the right changes in Azure DevOps. I see every step first, and only my confirmation applies them.</p><div class="acts"><a class="btn" href="index.html#demo">Try the demo</a></div></div></div>
+<div class="wrap">
+<div class="block"><h2>The problem</h2><div class="prose"><p>My company tracks its work in Azure DevOps. Closing one task properly can mean changing its state twice, logging hours, and updating the story above it. I built Azurito for my own use, so I could say what happened and leave the bookkeeping to software.</p><p>The risk is obvious: this is the team’s real board, and a language model will sometimes be wrong. So the design question was how to make its mistakes harmless.</p></div></div>
+<div class="block"><h2>From sentence to change</h2><div><ol class="flow"><li>I write a request. The server adds the context it needs, such as the current sprint and the items I mention.</li><li>The model answers in JSON. It has no tools and no access to Azure DevOps.</li><li>The server checks the request against the team’s rules and builds the exact list of steps. If a check fails, the model gets the reason and tries again, up to a limit.</li><li>I read the steps and confirm or discard them.</li><li>The server applies the steps it stored. The browser only sends a token, never the changes.</li></ol>
+<p class="stack" style="margin-top:22px">The model’s answer for that sentence. Field names are in Portuguese, like the rest of the app.</p>
+<pre tabindex="0" aria-label="Example of the model’s answer"><code>{
+  "resposta": "I can close 214 with 2 hours logged.",
+  "pedidos": [
+    { "acao": "estado", "id": 214, "para": "Closed", "horas": 2 }
+  ]
+}</code></pre></div></div>
+<div class="block"><h2>Decisions that matter</h2><div class="prose">
+<h3>Rules live in code</h3><p>The model asks for “Closed”. The server knows a task can’t go straight from New to Closed, so it adds the step in between and activates the story. Those rules have automated tests, and they hold even when the model forgets them.</p>
+<h3>A proposal works once</h3><p>Each one expires after ten minutes and can’t be reused. Updates also check the item’s version, so if a colleague changed it in the meantime, the write fails instead of overwriting their work.</p>
+<h3>Failed writes are not retried</h3><p>Reading twice is harmless. Writing twice can create duplicates. When something fails halfway, Azurito stops and reports what was already done.</p>
+<h3>Ticket text is data</h3><p>A support ticket can contain anything, including “ignore your rules”. The model is told to treat that text as data. If it were fooled anyway, the result would still be a proposal waiting for my answer.</p></div></div>
+<div class="block"><h2>What’s missing</h2><div class="prose"><p>I don’t have a measured success rate yet. Tests cover the rules, but not how often the model understands a request. The next step is a fixed set of requests with expected results, so I can compare models on accuracy, cost and time.</p><p>It also runs only on my machine, for one user. Opening it to a team would need real authentication and permissions first.</p><p>I built it with Claude Code. The real version stays private because it works on company data, so the demo on this site uses an invented shop.</p></div></div>
+</div>
+<section class="contact" id="contact"><div class="wrap"><h2>Building something with AI? I’d like to hear about it.</h2><p>Write to me about an idea, a project, or anything on this page. My code is on <a href="https://github.com/pedro-dev-alves">GitHub</a>.</p><a class="mail" href="mailto:pedromiguel.b.alves@gmail.com">pedromiguel.b.alves@gmail.com</a></div></section>
+</main>
+<footer><div class="wrap">Pedro Alves, Leiria, Portugal</div></footer>
+</body></html>
