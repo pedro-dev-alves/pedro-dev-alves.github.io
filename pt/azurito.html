@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="pt-PT" data-page="azurito-pt">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Azurito, um assistente para o Azure DevOps</title>
+<meta name="description" content="Escrevo numa frase o que fiz. O Azurito descobre o que tem de mudar no Azure DevOps, mostra-me a lista e não faz nada até eu confirmar.">
+<meta property="og:title" content="Azurito, um assistente para o Azure DevOps">
+<meta property="og:description" content="Escrevo numa frase o que fiz. O Azurito descobre o que tem de mudar no Azure DevOps, mostra-me a lista e não faz nada até eu confirmar.">
+<meta property="og:image" content="https://pedro-dev-alves.github.io/share.png">
+<meta name="theme-color" content="#0e1011">
+<link rel="alternate" hreflang="en" href="https://pedro-dev-alves.github.io/azurito.html"><link rel="alternate" hreflang="pt" href="https://pedro-dev-alves.github.io/pt/azurito.html"><link rel="canonical" href="https://pedro-dev-alves.github.io/pt/azurito.html">
+<link rel="icon" href="../favicon.svg">
+<link rel="preload" href="../fonts/Schibsted.woff2" as="font" type="font/woff2" crossorigin>
+<script src="../site.js"></script>
+<link rel="stylesheet" href="../style.css">
+</head>
+<body>
+<a class="skip" href="#main">Saltar para o conteúdo</a>
+<header class="nav"><a class="me" href="index.html"><img src="../img/pedro.jpg" alt="" width="34" height="34"><span>Pedro Alves</span></a><nav class="links" aria-label="Menu"><a href="index.html#work">Projetos</a><a href="index.html#experience">Experiência</a><a href="index.html#about">Sobre mim</a></nav><div class="right"><div class="lang"><span aria-current="true">PT</span><a href="../azurito.html" lang="en" hreflang="en" data-lang="en" aria-label="English">EN</a></div><a class="btn" href="#contact">Contacto</a></div></header>
+<main id="main">
+<div class="case"><h1>Azurito, um assistente para o Azure DevOps</h1><p class="lead">Escrevo numa frase o que fiz. O Azurito descobre o que tem de mudar no Azure DevOps, mostra-me a lista e não faz nada até eu confirmar.</p></div>
+<div class="demo" id="demo"><div class="panel"><div class="bar"><div><h2>Experimenta</h2><p>Esta demo segue um guião e usa dados inventados. Não chama nenhuma IA.</p></div><button class="link" id="reset" type="button">Recomeçar</button></div>
+<div class="cols"><div class="col"><h3>Faz um pedido</h3><div class="reqs" id="reqs"></div></div><div class="col"><h3>Vê a proposta</h3><div class="out" id="out" aria-live="polite"></div></div><div class="col"><h3>Quadro</h3><ul class="board" id="board"></ul></div></div></div></div>
+<div class="blocks"><div class="block"><h2>Porque o fiz</h2><div class="prose"><p>A minha empresa regista o trabalho no Azure DevOps. Fechar bem uma tarefa pode obrigar a mudar o estado duas vezes, registar as horas e atualizar a história acima dela. Fiz o Azurito para mim, para dizer o que aconteceu e saltar o resto.</p><p>Só que ele escreve no quadro verdadeiro da equipa, e um modelo de linguagem às vezes engana-se. A maior parte do trabalho foi garantir que esses erros não fazem mal a ninguém.</p></div></div>
+<div class="block"><h2>O que acontece a um pedido</h2><div class="prose"><ol class="flow"><li>Eu escrevo-o. O servidor junta o que o modelo precisa de saber, como o sprint atual e as tarefas que menciono.</li><li>O modelo responde em JSON. Não tem ferramentas nem chega ao Azure DevOps.</li><li>O servidor compara a resposta com as regras da equipa e monta a lista de passos. Se algo falhar, diz ao modelo porquê e ele tenta outra vez, um número limitado de vezes.</li><li>Eu leio os passos e confirmo ou descarto.</li><li>O servidor executa os passos que guardou. O browser só envia um código, nunca as alterações.</li></ol><p class="gap">Esta é a resposta do modelo a “fecha a 214, demorou 2 horas”.</p><pre tabindex="0" aria-label="Resposta do modelo em JSON">{
+  "resposta": "Posso fechar a 214 com 2 horas registadas.",
+  "pedidos": [
+    { "acao": "estado", "id": 214, "para": "Closed", "horas": 2 }
+  ]
+}</pre></div></div>
+<div class="block"><h2>Escolhas que voltava a fazer</h2><div class="prose"><h3>As regras estão no código</h3><p>O modelo pede “Closed”. O servidor sabe que uma tarefa não pode passar de New diretamente para Closed, por isso junta o passo do meio e ativa a história. Essas regras têm testes e aplicam-se mesmo quando o modelo se esquece delas.</p><h3>Cada proposta só serve uma vez</h3><p>Expira ao fim de dez minutos. Se um colega mexeu na tarefa entretanto, a escrita falha em vez de lhe desfazer o trabalho.</p><h3>Uma escrita que falha não se repete</h3><p>Ler duas vezes não faz mal, mas escrever duas vezes pode criar duplicados. Se algo falhar a meio, o Azurito para e diz-me o que já ficou feito.</p><h3>Os tickets são só texto</h3><p>Um ticket de suporte pode dizer qualquer coisa, incluindo “ignora as tuas regras”. O modelo tem indicação para não obedecer. Se obedecesse, eu só recebia uma proposta para recusar.</p></div></div>
+<div class="block"><h2>O que ainda lhe falta</h2><div class="prose"><p>Ainda não sei com que frequência ele me percebe. Os testes cobrem as regras, não o modelo. A seguir quero ter um conjunto fixo de pedidos com as respostas certas, para comparar modelos.</p><p>Também só corre no meu computador, para uma pessoa. Para uma equipa, precisava primeiro de logins e permissões a sério.</p></div></div></div>
+</main>
+<footer class="end" id="contact"><div class="row"><h2>Queres falar sobre alguma destas coisas?</h2><div class="acts"><a class="btn" href="mailto:pedromiguel.b.alves@gmail.com">Enviar email</a><button class="btn line" id="copy" type="button">Copiar endereço</button><a class="btn line" href="https://github.com/pedro-dev-alves"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 .297c-6.63 0-12 5.373-12 12 0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.042-1.61-4.042-1.61C4.422 18.07 3.633 17.7 3.633 17.7c-1.087-.744.084-.729.084-.729 1.205.084 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.417-1.305.76-1.605-2.665-.3-5.466-1.332-5.466-5.93 0-1.31.465-2.38 1.235-3.22-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23.96-.267 1.98-.399 3-.405 1.02.006 2.04.138 3 .405 2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.91 1.23 3.22 0 4.61-2.805 5.625-5.475 5.92.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/></svg>GitHub</a></div></div><p class="fine"><span hidden>Em Leiria são <span id="clock"></span>.</span> Fiz este site com a ajuda do Claude Code. <a href="https://github.com/pedro-dev-alves/pedro-dev-alves.github.io">Ver o código</a></p><div class="word" aria-hidden="true">Pedro Alves</div></footer>
+<script src="../demo.js"></script>
+</body></html>
