@@ -15,26 +15,19 @@ addEventListener('DOMContentLoaded', () => {
   const links = [...document.querySelectorAll('.links a')], spy = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) links.forEach(a => a.classList.toggle('on', a.hash === '#' + e.target.id)); }), { rootMargin: '-45% 0px -50%' });
   if (root.dataset.page.startsWith('home')) document.querySelectorAll('.hero,section,footer').forEach(x => spy.observe(x));
 
-  const face = $('#face');
-  if (!face || calm) return;
-  // The sheets behind the photo lean away from the pointer.
-  if (matchMedia('(hover: hover)').matches) $('.hero').addEventListener('pointermove', e => { const b = face.getBoundingClientRect(); face.style.setProperty('--x', Math.max(-1, Math.min(.2, (b.left + b.width / 2 - e.clientX) / innerWidth * 1.6)).toFixed(3)); face.style.setProperty('--y', ((b.top + b.height / 2 - e.clientY) / innerHeight).toFixed(3)); });
+  const desk = $('#desk');
+  if (!desk) return;
+  // The requests are tidy in the HTML. On load they start loose and tidy themselves up.
+  const mess = $('#mess'), pills = [...desk.querySelectorAll('.pill')], states = pt ? ['Novo', 'Em curso', 'Feito'] : ['New', 'In progress', 'Done'];
+  const count = () => { const n = pills.filter(p => p.dataset.s === '2').length; $('#done').textContent = n; desk.style.setProperty('--done', n / pills.length); };
+  pills.forEach(p => { const title = p.getAttribute('aria-label').split(':')[0]; p.onclick = () => { const s = (Number(p.dataset.s) + 1) % 3; p.dataset.s = s; p.textContent = states[s]; p.setAttribute('aria-label', `${title}: ${states[s]}`); count(); }; });
+  const set = tidy => { desk.classList.toggle('tidy', tidy); mess.textContent = tidy ? mess.dataset.mess : mess.dataset.tidy; };
+  count(); mess.hidden = false; let auto;
+  mess.onclick = () => { clearTimeout(auto); set(!desk.classList.contains('tidy')); };
+  if (calm) return;
+  set(false); auto = setTimeout(() => set(true), 1700);
 
-  // Project pictures are complete in the HTML. They replay each time they come into view.
-  const replay = (el, fn) => { let on = false; new IntersectionObserver(([e]) => { if (e.isIntersecting && !on) { on = true; fn().then(() => { on = false; }); } }, { threshold: .45 }).observe(el); };
-  const duel = $('.duel'), logs = [...duel.querySelectorAll('.log')].map(x => [...x.children]), sums = duel.querySelectorAll('strong');
-  replay(duel, async () => {
-    logs.flat().forEach(x => { x.style.opacity = 0; }); sums.forEach(s => { s.textContent = '€0'; });
-    for (let i = 0; i < 4; i++) { await wait(480); logs.forEach(x => { x[i].style.opacity = ''; }); sums[0].textContent = '€' + Math.round(47.25 * (i + 1)); if (!i) sums[1].textContent = '€47'; }
-  });
-  const time = $('.time'), short = time.querySelector('.s');
-  replay(time, async () => { short.style.cssText = 'transition:none;width:100%'; await wait(700); short.style.cssText = ''; await wait(1500); });
-  const pins = document.querySelectorAll('.pin');
-  replay($('.pins'), async () => { pins.forEach(p => p.classList.add('off')); for (const p of pins) { await wait(650); p.classList.remove('off'); } });
-  const say = $('.say'), q = say.querySelector('.q'), text = q.textContent, rest = [...say.querySelectorAll('li,.done')];
-  replay(say, async () => {
-    rest.forEach(x => { x.style.opacity = 0; });
-    for (let i = 1; i <= text.length; i++) { q.textContent = text.slice(0, i); await wait(30); }
-    for (const x of rest) { await wait(x.className ? 800 : 330); x.style.opacity = ''; }
-  });
+  // Someone opens an app in the diagram, while it is on screen.
+  const apps = [...document.querySelectorAll('.apps i')]; let timer;
+  new IntersectionObserver(([e]) => { clearInterval(timer); if (e.isIntersecting) timer = setInterval(() => { const a = apps[Math.floor(Math.random() * apps.length)]; a.classList.add('on'); setTimeout(() => a.classList.remove('on'), 900); }, 380); }).observe($('.apps'));
 });

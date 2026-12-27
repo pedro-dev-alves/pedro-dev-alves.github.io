@@ -6,4 +6,4 @@ Plain HTML, CSS and JavaScript. All the text is in `build.mjs`. After changing i
 
 The Azurito demo is scripted and uses invented data. No AI model is called.
 
-Built with Claude Code. The fonts keep their own licences, in `fonts/`. Technology logos belong to their owners.
+The screenshots in `img/` show the real apps with invented data. The fonts keep their own licences, in `fonts/`. Technology logos belong to their owners.
