@@ -149,7 +149,7 @@ ${stack(t.stack)}</div>
 <ol class="list" id="list">${ORDER.map((id, i) => `<li${i ? '' : ' class="on"'} style="--c:var(--${COLOUR[id]})"><a href="${id}.html"><div class="what"><h3>${t[KEY[id]][0]}</h3><p>${t.short[id]}</p><span class="go">${t.more}</span></div><div class="pv ${id}" aria-hidden="true">${preview(t, id)}</div></a></li>`).join('\n')}</ol>
 </section>
 <section class="split" id="experience"><h2>${t.exp}</h2><ol class="jobs">
-${t.jobs.map(([d, r, at, p, k]) => `<li><time>${d}</time><div><h3>${r}</h3><p class="at">${at}</p></div><div><p>${p}</p>${tags(k)}</div></li>`).join('\n')}</ol></section>
+${t.jobs.map(([d, r, at, p, k]) => `<li><time>${d}</time><div><h3>${r.replace('full-stack', '<span>full-stack</span>')}</h3><p class="at">${at}</p></div><div><p>${p}</p>${tags(k)}</div></li>`).join('\n')}</ol></section>
 <section class="split"><h2>${t.edu}</h2><ol class="jobs">
 ${t.studies.map(([d, r, at]) => `<li class="study"><time>${d}</time><div><h3>${r}</h3><p class="at">${at}</p></div></li>`).join('\n')}</ol></section>
 <section class="split"><h2>${t.kit}</h2><ul class="kit">${tools(['TypeScript', 'Vue', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'SQLite', 'Supabase', 'Docker', 'Git', 'C# / .NET', 'Vitest', 'Claude'])}</ul></section>
