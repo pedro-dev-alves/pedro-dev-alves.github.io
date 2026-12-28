@@ -11,8 +11,7 @@ const T = {
     skip: 'Skip to content', nav: ['Projects', 'Experience', 'About'], contact: 'Contact',
     hi: 'Hi, I’m Pedro Alves', h1: ['Full-stack', 'developer'],
     intro: ['I build web apps that make everyday work simpler.', 'I work on the database, the server and what you see on the screen. I’m based in Leiria, Portugal.'],
-    see: 'See my projects', desk: { name: 'Requests', tidy: 'Tidy up', mess: 'Mess it up', count: 'done', label: 'Four loose requests that turn into a tidy list', states: ['New', 'In progress', 'Done'],
-      items: [['mail', 'Laptop for our new colleague', 'Marta', 'Hi! Did anyone order the laptop for our new colleague?', 1], ['xls', 'Broken chair in room 2', 'Rui', 'requests_FINAL_v3.xlsx', 0], ['slip', 'Printer on the 2nd floor', 'Inês', 'printer 2nd floor!! ask Inês', 2], ['chat', 'Access to the shared folder', 'Tiago', 'Still can’t open the folder...', 0]] },
+    see: 'See my projects', stack: { label: 'Three layers of a web app: the screen, the server and the database. Pressing Save sends a request down to the database and back.', layers: ['Screen', 'Server', 'Database'], app: 'Orders', save: 'Save', saved: 'Saved', cols: ['id', 'customer', 'total'], names: ['Marta', 'Rui', 'Inês', 'Tiago'], code: ['app.post("/orders", async req => {', '  const order = check(req.body)', '  await db.insert(order)', '  return { saved: true }', '})'] },
     work: 'Projects',
     more: 'See project', next: 'Next project', all: 'All projects',
     short: { platform: 'A company’s internal tools, all in one place.', proposals: 'Scores weak websites and prepares a proposal for the owner.', azurito: 'I say what I did in one sentence and it updates Azure DevOps.', fool: 'Trick a support bot and try to rob the shop.' },
@@ -36,8 +35,7 @@ const T = {
     skip: 'Saltar para o conteúdo', nav: ['Projetos', 'Experiência', 'Sobre mim'], contact: 'Contacto',
     hi: 'Olá, sou o Pedro Alves', h1: ['Programador', 'full-stack'],
     intro: ['Faço aplicações web que tornam o trabalho do dia a dia mais simples.', 'Trato da base de dados, do servidor e do que aparece no ecrã. Estou em Leiria.'],
-    see: 'Ver os projetos', desk: { name: 'Pedidos', tidy: 'Arrumar', mess: 'Desarrumar', count: 'feitos', label: 'Quatro pedidos soltos que se transformam numa lista arrumada', states: ['Novo', 'Em curso', 'Feito'],
-      items: [['mail', 'Portátil para a nova colega', 'Marta', 'Olá! Alguém já pediu o portátil para a nova colega?', 1], ['xls', 'Cadeira partida na sala 2', 'Rui', 'pedidos_FINAL_v3.xlsx', 0], ['slip', 'Impressora do 2.º piso', 'Inês', 'impressora 2.º piso!! falar com a Inês', 2], ['chat', 'Acesso à pasta partilhada', 'Tiago', 'Continuo sem abrir a pasta...', 0]] },
+    see: 'Ver os projetos', stack: { label: 'Três camadas de uma aplicação web: o ecrã, o servidor e a base de dados. Carregar em Guardar envia um pedido até à base de dados e de volta.', layers: ['Ecrã', 'Servidor', 'Base de dados'], app: 'Encomendas', save: 'Guardar', saved: 'Guardado', cols: ['id', 'cliente', 'total'], names: ['Marta', 'Rui', 'Inês', 'Tiago'], code: ['app.post("/encomendas", async req => {', '  const nova = validar(req.body)', '  await db.inserir(nova)', '  return { guardado: true }', '})'] },
     work: 'Projetos',
     more: 'Ver projeto', next: 'Projeto seguinte', all: 'Todos os projetos',
     short: { platform: 'As ferramentas internas de uma empresa, todas no mesmo sítio.', proposals: 'Dá nota a sites fracos e prepara a proposta para o dono.', azurito: 'Digo numa frase o que fiz e ele atualiza o Azure DevOps.', fool: 'Engana o bot de apoio e tenta roubar a loja.' },
@@ -113,11 +111,13 @@ const foot = l => { const t = T[l]; return `</main>
 `; };
 const tools = names => names.map(n => `<li>${icon(n === 'C# / .NET' ? '.NET' : n)}${n}</li>`).join('');
 const tags = s => `<ul class="tags">${s.split(', ').map(x => `<li>${x}</li>`).join('')}</ul>`;
-const GLYPH = { mail: 'M3 6h18v12H3zM3 7l9 7 9-7', xls: 'M4 4h16v16H4zM4 10h16M4 15h16M10 4v16', slip: 'M5 4h14v10l-5 6H5zM14 20v-6h5', chat: 'M4 5h16v11H10l-5 4v-4H4z' };
-const glyph = k => `<svg class="gl" viewBox="0 0 24 24" aria-hidden="true"><path d="${GLYPH[k]}"/></svg>`;
-// Each request has two faces: the loose thing it came from, and its row in the app.
-const raw = ([k, title, who, text]) => ({ mail: `<b>${who}</b>${text}`, xls: `<b>${text}</b><i></i><i></i><i></i><i></i><i></i><i></i>`, slip: text, chat: `<b>${who}</b>${text}` })[k];
-const desk = d => `<div class="desk tidy" id="desk" aria-label="${d.label}" role="group"><div class="app"><div class="top"><strong>${d.name}</strong><span><b id="done">${d.items.filter(i => i[4] === 2).length}</b>/${d.items.length} ${d.count}</span></div><div class="meter"><i></i></div><ul>${d.items.map((i, n) => `<li class="it n${n}"><div class="row">${glyph(i[0])}<div><b>${i[1]}</b><small>${i[2]}</small></div><button type="button" class="pill" data-s="${i[4]}" aria-label="${i[1]}: ${d.states[i[4]]}">${d.states[i[4]]}</button></div><div class="raw ${i[0]}" aria-hidden="true">${raw(i)}</div></li>`).join('')}</ul></div><button class="link" id="mess" type="button" data-tidy="${d.tidy}" data-mess="${d.mess}" hidden>${d.mess}</button></div>`;
+// The hero: three slabs in CSS 3D. Each slab is a pile of thin copies, which gives it rounded, solid edges.
+const slab = (id, name, face) => `<div class="slab ${id}">${Array.from({ length: 12 }, (_, i) => `<i style="--k:${i}"></i>`).join('')}<span class="plug"></span><span class="edge">${name}</span><div class="face">${face}</div></div>`;
+const stack = k => `<div class="stack" id="stack" role="group" aria-label="${k.label}"><div class="float"><div class="scene">
+${slab('db', k.layers[2], `<table aria-hidden="true"><tr>${k.cols.map(c => `<th>${c}</th>`).join('')}</tr>${k.names.map((n, i) => `<tr><td>${41 + i}</td><td>${n}</td><td>${[120, 64, 38, 95][i]} €</td></tr>`).join('')}<tr class="new"><td>45</td><td>Sofia</td><td>72 €</td></tr></table>`)}
+${slab('srv', k.layers[1], `<pre aria-hidden="true">${k.code.map(c => `<span>${c.replace('>', '&gt;')}</span>`).join('')}</pre>`)}
+${slab('ui', k.layers[0], `<div class="win"><div class="dots" aria-hidden="true"><i></i><i></i><i></i></div><strong>${k.app}</strong><div class="bars" aria-hidden="true">${[46, 70, 38, 84, 58].map(h => `<i style="--h:${h}%"></i>`).join('')}<i class="add" style="--h:97%"></i></div><button type="button" id="save" data-saved="${k.saved}">${k.save}</button></div>`)}
+<span class="wire"></span></div></div><b class="pulse" aria-hidden="true"></b></div>`;
 const demo = c => `<div class="panel"><div class="bar"><div><h${c.h}>${c.demo[0]}</h${c.h}><p>${c.demo[1]}</p></div><button class="link" id="reset" type="button">${c.demo[2]}</button></div>
 <div class="cols"><div class="col"><h${c.h + 1}>${c.demo[3]}</h${c.h + 1}><div class="reqs" id="reqs"></div></div><div class="col"><h${c.h + 1}>${c.demo[4]}</h${c.h + 1}><div class="out" id="out" aria-live="polite"></div></div><div class="col last"><h${c.h + 1}>${c.demo[5]}</h${c.h + 1}><ul class="board" id="board"></ul></div></div></div>`;
 // One chapter per project: what it is, the product itself, then the thinking behind it.
@@ -142,7 +142,7 @@ for (const l of ['en', 'pt']) {
   const body = c.body.replace(/(<div class="block"><h2>.*?<\/h2>)([\s\S]*?)<\/div>(?=\n<div class="block">|$)/g, '$1<div class="prose">$2</div></div>').replace('<ol>', '<ol class="flow">').replace(' style="margin-top:16px"', ' class="gap"');
   writeFileSync(out + 'index.html', `${head(l, 'home', t.title, t.desc)}
 <div class="hero"><div class="say1"><p class="hi">${t.hi}</p><h1>${t.h1.map((s, i) => `<span><i style="--i:${i}"${s.toLowerCase() === 'full-stack' ? ' class="y"' : ''}>${s}</i></span>`).join(' ')}</h1>${t.intro.map(p => `<p>${p}</p>`).join('')}<div class="acts"><a class="btn" href="#work">${t.see}</a><a class="btn line" href="${HUB}">${icon('GitHub')}GitHub</a></div></div>
-${desk(t.desk)}</div>
+${stack(t.stack)}</div>
 <section class="work" id="work"><h2>${t.work}</h2>
 <ol class="list" id="list">${ORDER.map((id, i) => `<li${i ? '' : ' class="on"'} style="--c:var(--${COLOUR[id]})"><a href="${id}.html"><div class="what"><h3>${t[KEY[id]][0]}</h3><p>${t.short[id]}</p><span class="go">${t.more}</span></div><div class="pv ${id}" aria-hidden="true">${preview(t, id)}</div></a></li>`).join('\n')}</ol>
 </section>
