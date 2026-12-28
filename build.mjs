@@ -1,5 +1,7 @@
 // node build.mjs   writes the English pages here and the Portuguese ones in pt/
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+// Projects and outside links open in a new tab. The menu, the language switch and the way back stay in this one.
+const write = (file, html) => writeFileSync(file, html.replace(/<a ([^>]*?)href="(https?:\/\/[^"]+|(?:platform|proposals|azurito|fool)\.html)"([^>]*)>([\s\S]*?)<\/a>/g, (_, a, href, c, text) => `<a ${a}href="${href}" target="_blank" rel="noopener"${c}>${text}<span class="sr"> ${html.includes('lang="pt-PT"') ? '(abre num separador novo)' : '(opens in a new tab)'}</span></a>`));
 const icons = JSON.parse(readFileSync('icons.json', 'utf8'));
 const LIGHT = { 'Next.js': '#f4f3ec', PostgreSQL: '#7d9bf5', SQLite: '#5aa7c9', '.NET': '#9d86f0', GitHub: 'currentColor', Vitest: '#c9e63a' };
 const icon = n => `<svg viewBox="0 0 24 24" fill="${LIGHT[n] ?? icons[n].color}" aria-hidden="true"><path d="${icons[n].path}"/></svg>`;
@@ -140,7 +142,7 @@ mkdirSync('pt', { recursive: true });
 for (const l of ['en', 'pt']) {
   const t = T[l], c = CASE[l], out = l === 'pt' ? 'pt/' : '';
   const body = c.body.replace(/(<div class="block"><h2>.*?<\/h2>)([\s\S]*?)<\/div>(?=\n<div class="block">|$)/g, '$1<div class="prose">$2</div></div>').replace('<ol>', '<ol class="flow">').replace(' style="margin-top:16px"', ' class="gap"');
-  writeFileSync(out + 'index.html', `${head(l, 'home', t.title, t.desc)}
+  write(out + 'index.html', `${head(l, 'home', t.title, t.desc)}
 <div class="hero"><div class="say1"><p class="hi">${t.hi}</p><h1>${t.h1.map((s, i) => `<span><i style="--i:${i}"${s.toLowerCase() === 'full-stack' ? ' class="y"' : ''}>${s}</i></span>`).join(' ')}</h1>${t.intro.map(p => `<p>${p}</p>`).join('')}<div class="acts"><a class="btn" href="#work">${t.see}</a><a class="btn line" href="${HUB}">${icon('GitHub')}GitHub</a></div></div>
 ${stack(t.stack)}</div>
 <section class="work" id="work"><h2>${t.work}</h2>
@@ -159,12 +161,12 @@ ${foot(l)}</body></html>
     proposals: chapter(t, 'proposals', t.prop, 'React, TypeScript, Supabase, Playwright, Vercel', 'go', '', `<img src="${t.up}img/propostas.webp" alt="${t.prop[5]}" width="2504" height="1280">`, t.prop[6]),
     fool: chapter(t, 'fool', t.fool, 'TypeScript, Node.js, Claude', 'stop', `<a class="btn" href="${FOOL}">${t.fool[5]}</a><a class="btn line" href="${HUB}/fool-the-agent">${icon('GitHub')}${t.fool[6]}</a>`, `<a href="${FOOL}" aria-label="${t.fool[5]}"><img src="${t.up}img/jogo.webp" alt="${t.fool[7]}" width="2352" height="1320"></a>`),
   };
-  for (const [id, html] of Object.entries(pages)) writeFileSync(`${out}${id}.html`, `${head(l, id, `${t[KEY[id]][0]}, Pedro Alves`, t.short[id])}
+  for (const [id, html] of Object.entries(pages)) write(`${out}${id}.html`, `${head(l, id, `${t[KEY[id]][0]}, Pedro Alves`, t.short[id])}
 ${html}
 ${next(t, id)}
 ${foot(l)}</body></html>
 `);
-  writeFileSync(out + 'azurito.html', `${head(l, 'azurito', c.title, c.lead)}
+  write(out + 'azurito.html', `${head(l, 'azurito', c.title, c.lead)}
 <div class="case"><h1>${c.title}</h1><p class="lead">${c.lead}</p></div>
 <div class="demo" id="demo">${demo({ ...c, h: 2 })}</div>
 <div class="blocks">${body}</div>
