@@ -9,10 +9,10 @@ const MAIL = 'pedromiguel.b.alves@gmail.com', HUB = 'https://github.com/pedro-de
 
 const T = {
   en: {
-    up: '', title: 'Pedro Alves, full-stack developer', desc: 'Full-stack developer in Leiria, Portugal. I build web apps that make everyday work simpler.',
+    up: '', title: 'Pedro Alves, full-stack developer', desc: 'Full-stack developer in Leiria, Portugal. I like finding faster ways to work and turning them into apps.',
     skip: 'Skip to content', nav: ['Projects', 'Experience', 'About'], contact: 'Contact',
     hi: 'Hi, I’m Pedro Alves', h1: ['Full-stack', 'developer'],
-    intro: ['I build web apps that make everyday work simpler.', 'I work on the database, the server and what you see on the screen. I’m based in Leiria, Portugal.'],
+    intro: ['There’s almost always a faster way to do things.', 'I like finding it and turning it into an app.'],
     see: 'See my projects', stack: { label: 'Three layers of a web app: the screen, the server and the database. Pressing Save sends a request down to the database and back.', layers: ['Screen', 'Server', 'Database'], app: 'Orders', save: 'Save', saved: 'Saved', cols: ['id', 'customer', 'total'], names: ['Marta', 'Rui', 'Inês', 'Tiago'], code: ['app.post("/orders", async req => {', '  const order = check(req.body)', '  await db.insert(order)', '  return { saved: true }', '})'] },
     work: 'Projects',
     more: 'See project', next: 'Next project', all: 'All projects',
@@ -29,14 +29,14 @@ const T = {
       ['Feb to Dec 2020', 'Software engineering intern', 'Anhpis', 'I built an app for managing service requests and moved a project from .NET Framework to .NET Core.', 'C#, Angular']],
     edu: 'Education', studies: [['2021 to 2024', 'BSc in Computer Engineering', 'Instituto Politécnico de Leiria'], ['2018 to 2021', 'Technical diploma (TeSP) in Information Systems Programming', 'Instituto Politécnico de Leiria']],
     kit: 'Tools',
-    about: 'About', me: ['I started out with C# and Angular in 2020. These days I write mostly TypeScript, on the front end and the back end.', 'What I like most is taking a slow process and turning it into something people want to use.', 'I speak Portuguese and English (C1).'],
+    about: 'About', me: ['I started out with C# and Angular in 2020. These days I write mostly TypeScript, on the front end and the back end.', 'At work I build internal tools. On my own, I make projects with AI agents.', 'I speak Portuguese and English (C1).'],
     end: 'Get in touch', write: 'Want to know more about any of these projects? Write to me, in English or Portuguese.', rows: ['Email', 'GitHub', 'Based in'], place: 'Leiria, Portugal', copy: 'Copy', now: 'It’s', where: 'there now', src: 'Code for this site',
   },
   pt: {
-    up: '../', title: 'Pedro Alves, programador full-stack', desc: 'Programador full-stack em Leiria. Faço aplicações web que tornam o trabalho do dia a dia mais simples.',
+    up: '../', title: 'Pedro Alves, programador full-stack', desc: 'Programador full-stack em Leiria. Gosto de encontrar maneiras mais rápidas de trabalhar e de as transformar em aplicações.',
     skip: 'Saltar para o conteúdo', nav: ['Projetos', 'Experiência', 'Sobre mim'], contact: 'Contacto',
     hi: 'Olá, sou o Pedro Alves', h1: ['Programador', 'full-stack'],
-    intro: ['Faço aplicações web que tornam o trabalho do dia a dia mais simples.', 'Trato da base de dados, do servidor e do que aparece no ecrã. Estou em Leiria.'],
+    intro: ['Há quase sempre uma maneira mais rápida de fazer as coisas.', 'Gosto de a encontrar e de a transformar numa aplicação.'],
     see: 'Ver os projetos', stack: { label: 'Três camadas de uma aplicação web: o ecrã, o servidor e a base de dados. Carregar em Guardar envia um pedido até à base de dados e de volta.', layers: ['Ecrã', 'Servidor', 'Base de dados'], app: 'Encomendas', save: 'Guardar', saved: 'Guardado', cols: ['id', 'cliente', 'total'], names: ['Marta', 'Rui', 'Inês', 'Tiago'], code: ['app.post("/encomendas", async req => {', '  const nova = validar(req.body)', '  await db.inserir(nova)', '  return { guardado: true }', '})'] },
     work: 'Projetos',
     more: 'Ver projeto', next: 'Projeto seguinte', all: 'Todos os projetos',
@@ -53,7 +53,7 @@ const T = {
       ['Fev. a dez. 2020', 'Estágio em engenharia de software', 'Anhpis', 'Fiz uma aplicação de gestão de assistências e passei um projeto de .NET Framework para .NET Core.', 'C#, Angular']],
     edu: 'Formação', studies: [['2021 a 2024', 'Licenciatura em Engenharia Informática', 'Instituto Politécnico de Leiria'], ['2018 a 2021', 'TeSP de Programação de Sistemas de Informação', 'Instituto Politécnico de Leiria']],
     kit: 'Ferramentas',
-    about: 'Sobre mim', me: ['Comecei em 2020 com C# e Angular. Hoje escrevo sobretudo TypeScript, no frontend e no backend.', 'O que mais gosto é de pegar num processo lento e transformá-lo em algo que as pessoas queiram usar.', 'Falo português e inglês (C1).'],
+    about: 'Sobre mim', me: ['Comecei em 2020 com C# e Angular. Hoje escrevo sobretudo TypeScript, no frontend e no backend.', 'No trabalho faço ferramentas internas. Por minha conta, faço projetos com agentes de IA.', 'Falo português e inglês (C1).'],
     end: 'Fala comigo', write: 'Queres saber mais sobre algum destes projetos? Escreve-me, em português ou em inglês.', rows: ['Email', 'GitHub', 'Onde estou'], place: 'Leiria, Portugal', copy: 'Copiar', now: 'São', where: 'por cá', src: 'Código deste site',
   },
 };
