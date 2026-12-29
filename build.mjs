@@ -152,7 +152,7 @@ ${stack(t.stack)}</div>
 ${t.jobs.map(([d, r, at, p, k]) => `<li><time>${d}</time><div><h3>${r.replace('full-stack', '<span>full-stack</span>')}</h3><p class="at">${at}</p></div><div><p>${p}</p>${tags(k)}</div></li>`).join('\n')}</ol></section>
 <section class="split"><h2>${t.edu}</h2><ol class="jobs">
 ${t.studies.map(([d, r, at]) => `<li class="study"><time>${d}</time><div><h3>${r}</h3><p class="at">${at}</p></div></li>`).join('\n')}</ol></section>
-<section class="split"><h2>${t.kit}</h2><ul class="kit">${tools(['TypeScript', 'Vue', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'SQLite', 'Supabase', 'Docker', 'Git', 'C# / .NET', 'Vitest', 'Claude'])}</ul></section>
+<section class="split"><h2>${t.kit}</h2><ul class="kit">${tools(['TypeScript', 'Vue', 'React', 'Next.js', 'Node.js', 'PostgreSQL', 'SQLite', 'Supabase', 'Docker', 'Git', 'C# / .NET', 'Vitest', 'n8n', 'Claude'])}</ul></section>
 <section class="split" id="about"><h2>${t.about}</h2><div class="about">${t.me.map(p => `<p>${p}</p>`).join('')}</div></section>
 ${foot(l)}</body></html>
 `);
