@@ -1,11 +1,11 @@
 // node build.mjs   writes the English pages here and the Portuguese ones in pt/
 import { mkdirSync, readFileSync, writeFileSync } from 'node:fs';
 // Projects and outside links open in a new tab. The menu, the language switch and the way back stay in this one.
-const write = (file, html) => writeFileSync(file, html.replace(/<a ([^>]*?)href="(https?:\/\/[^"]+|(?:platform|proposals|azurito|fool)\.html)"([^>]*)>([\s\S]*?)<\/a>/g, (_, a, href, c, text) => `<a ${a}href="${href}" target="_blank" rel="noopener"${c}>${text}<span class="sr"> ${html.includes('lang="pt-PT"') ? '(abre num separador novo)' : '(opens in a new tab)'}</span></a>`));
+const write = (file, html) => writeFileSync(file, html.replace(/<a ([^>]*?)href="(https?:\/\/[^"]+|(?:platform|proposals|azurito)\.html)"([^>]*)>([\s\S]*?)<\/a>/g, (_, a, href, c, text) => `<a ${a}href="${href}" target="_blank" rel="noopener"${c}>${text}<span class="sr"> ${html.includes('lang="pt-PT"') ? '(abre num separador novo)' : '(opens in a new tab)'}</span></a>`));
 const icons = JSON.parse(readFileSync('icons.json', 'utf8'));
 const LIGHT = { 'Next.js': '#f4f3ec', PostgreSQL: '#7d9bf5', SQLite: '#5aa7c9', '.NET': '#9d86f0', GitHub: 'currentColor', Vitest: '#c9e63a' };
 const icon = n => `<svg viewBox="0 0 24 24" fill="${LIGHT[n] ?? icons[n].color}" aria-hidden="true"><path d="${icons[n].path}"/></svg>`;
-const MAIL = 'pedromiguel.b.alves@gmail.com', HUB = 'https://github.com/pedro-dev-alves', SITE = 'https://pedro-dev-alves.github.io/', FOOL = SITE + 'fool-the-agent/';
+const MAIL = 'pedromiguel.b.alves@gmail.com', HUB = 'https://github.com/pedro-dev-alves', SITE = 'https://pedro-dev-alves.github.io/';
 
 const T = {
   en: {
@@ -16,13 +16,12 @@ const T = {
     see: 'See my projects', stack: { label: 'Three layers of a web app: the screen, the server and the database. Pressing Save sends a request down to the database and back.', layers: ['Screen', 'Server', 'Database'], app: 'Orders', save: 'Save', saved: 'Saved', cols: ['id', 'customer', 'total'], names: ['Marta', 'Rui', 'Inês', 'Tiago'], code: ['app.post("/orders", async req => {', '  const order = check(req.body)', '  await db.insert(order)', '  return { saved: true }', '})'] },
     work: 'Projects',
     more: 'See project', next: 'Next project', all: 'All projects',
-    short: { platform: 'A company’s internal tools, all in one place.', proposals: 'Scores weak websites and prepares a proposal for the owner.', azurito: 'I say what I did in one sentence and it updates Azure DevOps.', fool: 'Trick a support bot and try to rob the shop.' },
+    short: { platform: 'A company’s internal tools, all in one place.', proposals: 'Scores weak websites and prepares a proposal for the owner.', azurito: 'I say what I did in one sentence and it updates Azure DevOps.' },
     chat: ['Close 214, it took 2 hours.', ['Story 210', 'New → Active'], ['Task 214', 'New → Active'], ['Task 214', 'Closed, 2 h'], 'Saved'],
     ask: ['The problem', 'What I decided', 'How it turned out'],
     plat: ['Internal platform', 'The company’s internal apps, all in one place.', 'I started it in 2025 and I’m still working on it, from the database to the interface.', 'Made for work', ['The company needed its internal tools in one place, for staff and for people outside.', 'One platform and one way in. The apps are Git submodules, they run in Docker, and the data stays connected to the ERP.', 'Around 20 apps and more than 200 users. Some tasks that took days now take under an hour.'], ['Staff', 'Microsoft account', 'External users', 'Their own login', 'Platform', 'around 20 apps', 'Database', 'PostgreSQL', 'Company ERP', 'Connected', 'Other services', 'Through APIs'], 'It’s internal, so this is a diagram and not a screenshot.'],
     prop: ['Client proposal manager', 'Finds businesses with weak websites and prepares a proposal for each one.', 'It opens every site on a phone-sized screen, tests it with Lighthouse and turns what it finds into a score.', 'Personal project', ['Doing this by hand means opening site after site and explaining to each business what’s wrong with theirs.', 'The score always shows where it came from: how much a new site would help, signs that business is good, and a way to write to them.', 'Each client gets a private page with the new design and can leave comments right on it.'], 'The proposal manager showing the analysis of an invented bakery’s website: score 72, Lighthouse 63 and a list of problems. The app is in Portuguese.', 'The real app, in Portuguese, with invented businesses.'],
     az: ['Azurito', 'Updates Azure DevOps from one sentence.', 'I write what I did, it works out which tasks have to change, and I check the list before anything is saved.', 'Personal project', ['Closing one task properly can mean changing its state twice, logging the hours and updating the story above it.', 'The model only suggests. The team’s rules live in the code, with tests, and nothing is saved until I confirm.', 'I use it for my own work. It runs on my computer, for one person. A team would need logins and permissions first.'], 'How I built it'],
-    fool: ['Fool the agent', 'A browser game where you try to rob a lamp shop.', 'You control the shop’s support bot. Every move runs in two copies of the shop, and only one checks what you’re doing.', 'Open source', ['An AI agent that can use tools can be tricked by whoever talks to it.', 'I put the checks between the agent and its tools, so they work even when the agent has been completely fooled.', 'Of 16 attacks, all 16 did damage without the checks and none did with them.'], 'Play it', 'See the code', 'The game after one attack: €189 lost in the shop without checks, no damage in the shop with them.'],
     exp: 'Experience', jobs: [
       ['Apr 2025 to now', 'Software developer', 'Construções Pragosa', 'I build and maintain the internal platform, from the database to the interface. Some tasks that took days now take under an hour.', 'TypeScript, Vue, Node.js, PostgreSQL, Docker'],
       ['Dec 2024 to Mar 2025', '.NET full-stack developer', 'Carfi Plastics', 'I worked in a team on a web platform that keeps the company’s quotes in one place and automates manual steps.', 'C#, Razor Pages, JavaScript, SQL Server'],
@@ -40,13 +39,12 @@ const T = {
     see: 'Ver os projetos', stack: { label: 'Três camadas de uma aplicação web: o ecrã, o servidor e a base de dados. Carregar em Guardar envia um pedido até à base de dados e de volta.', layers: ['Ecrã', 'Servidor', 'Base de dados'], app: 'Encomendas', save: 'Guardar', saved: 'Guardado', cols: ['id', 'cliente', 'total'], names: ['Marta', 'Rui', 'Inês', 'Tiago'], code: ['app.post("/encomendas", async req => {', '  const nova = validar(req.body)', '  await db.inserir(nova)', '  return { guardado: true }', '})'] },
     work: 'Projetos',
     more: 'Ver projeto', next: 'Projeto seguinte', all: 'Todos os projetos',
-    short: { platform: 'As ferramentas internas de uma empresa, todas no mesmo sítio.', proposals: 'Dá nota a sites fracos e prepara a proposta para o dono.', azurito: 'Digo numa frase o que fiz e ele atualiza o Azure DevOps.', fool: 'Engana o bot de apoio e tenta roubar a loja.' },
+    short: { platform: 'As ferramentas internas de uma empresa, todas no mesmo sítio.', proposals: 'Dá nota a sites fracos e prepara a proposta para o dono.', azurito: 'Digo numa frase o que fiz e ele atualiza o Azure DevOps.' },
     chat: ['Fecha a 214, demorou 2 horas.', ['Story 210', 'New → Active'], ['Task 214', 'New → Active'], ['Task 214', 'Closed, 2 h'], 'Guardado'],
     ask: ['O problema', 'O que decidi', 'Como ficou'],
     plat: ['Plataforma interna', 'As aplicações internas da empresa, todas no mesmo sítio.', 'Comecei-a em 2025 e continuo a trabalhar nela, da base de dados à interface.', 'Feita no trabalho', ['A empresa precisava de ter as ferramentas internas num só sítio, para os colaboradores e para quem é de fora.', 'Uma só plataforma e uma só entrada. As aplicações são submódulos do Git, correm em Docker e os dados continuam ligados ao ERP.', 'Cerca de 20 aplicações e mais de 200 utilizadores. Algumas tarefas que demoravam dias fazem-se agora em menos de uma hora.'], ['Colaboradores', 'Conta Microsoft', 'Utilizadores externos', 'Login próprio', 'Plataforma', 'cerca de 20 aplicações', 'Base de dados', 'PostgreSQL', 'ERP da empresa', 'Ligado', 'Outros serviços', 'Por API'], 'É interna, por isso mostro um esquema e não um ecrã.'],
     prop: ['Gestor de propostas', 'Encontra negócios com sites fracos e prepara uma proposta para cada um.', 'Abre cada site em formato de telemóvel, testa-o com o Lighthouse e transforma o que encontra numa nota.', 'Projeto pessoal', ['À mão, isto é abrir site atrás de site e explicar a cada negócio o que está mal no dele.', 'A nota mostra sempre de onde vem: o que um site novo melhorava, os sinais de que o negócio corre bem e se dá para lhe escrever.', 'Cada cliente recebe uma página privada com o novo design e pode deixar lá comentários.'], 'O gestor de propostas com a análise do site de uma padaria inventada: nota 72, Lighthouse 63 e a lista de problemas.', 'A app verdadeira, com negócios inventados.'],
     az: ['Azurito', 'Atualiza o Azure DevOps a partir de uma frase.', 'Escrevo o que fiz, ele descobre que tarefas têm de mudar, e eu vejo a lista antes de alguma coisa ser guardada.', 'Projeto pessoal', ['Fechar bem uma tarefa pode obrigar a mudar o estado duas vezes, registar as horas e atualizar a história acima dela.', 'O modelo só sugere. As regras da equipa estão no código, com testes, e nada é guardado sem eu confirmar.', 'Uso-o no meu dia a dia. Corre no meu computador, para uma pessoa. Uma equipa precisava primeiro de logins e permissões.'], 'Como o fiz'],
-    fool: ['Fool the agent', 'Um jogo no browser em que tentas roubar uma loja de candeeiros.', 'Controlas o bot de apoio da loja. Cada jogada corre em duas cópias da loja, e só uma verifica o que estás a fazer.', 'Código aberto', ['Um agente de IA que pode usar ferramentas pode ser enganado por quem fala com ele.', 'Pus as verificações entre o agente e as ferramentas. Assim funcionam mesmo quando o agente foi completamente enganado.', 'Em 16 ataques, os 16 causaram estragos sem as verificações e nenhum causou com elas.'], 'Jogar (em inglês)', 'Ver o código', 'O jogo depois de um ataque: 189 € perdidos na loja sem verificações, nenhum estrago na loja com verificações.'],
     exp: 'Experiência', jobs: [
       ['Abr. 2025 até hoje', 'Programador informático', 'Construções Pragosa', 'Construo e mantenho a plataforma interna, da base de dados à interface. Algumas tarefas que demoravam dias fazem-se agora em menos de uma hora.', 'TypeScript, Vue, Node.js, PostgreSQL, Docker'],
       ['Dez. 2024 a mar. 2025', 'Programador full-stack .NET', 'Carfi Plastics', 'Trabalhei em equipa numa plataforma web que junta os orçamentos da empresa num só sítio e automatiza passos manuais.', 'C#, Razor Pages, JavaScript, SQL Server'],
@@ -129,14 +127,13 @@ const chapter = (t, id, p, tech, colour, links, stage, note) => `<article class=
 const node = (a, b) => `<div class="node"><b>${a}</b><span>${b}</span></div>`;
 const map = m => `<div class="map"><div class="side in">${node(m[0], m[1])}${node(m[2], m[3])}</div><div class="hub"><b>${m[4]}</b><span>${m[5]}</span><div class="apps" aria-hidden="true">${'<i></i>'.repeat(20)}</div></div><div class="side outs">${node(m[6], m[7])}${node(m[8], m[9])}${node(m[10], m[11])}</div></div>`;
 
-const ORDER = ['platform', 'proposals', 'azurito', 'fool'], KEY = { platform: 'plat', proposals: 'prop', azurito: 'az', fool: 'fool' }, COLOUR = { platform: 'wait', proposals: 'go', azurito: 'blue', fool: 'stop' };
+const ORDER = ['platform', 'proposals', 'azurito'], KEY = { platform: 'plat', proposals: 'prop', azurito: 'az' }, COLOUR = { platform: 'wait', proposals: 'go', azurito: 'blue' };
 const preview = (t, id) => ({
   platform: `<div class="hub"><b>${t.plat[5][4]}</b><span>${t.plat[5][5]}</span><div class="apps">${'<i></i>'.repeat(20)}</div></div>`,
   proposals: `<img src="${t.up}img/propostas.webp" alt="" width="2504" height="1280">`,
   azurito: `<div class="say"><div class="q">${t.chat[0]}</div><ul>${t.chat.slice(1, 4).map(([a, b]) => `<li><span>${a}</span><b>${b}</b></li>`).join('')}</ul><div class="saved">${t.chat[4]}</div></div>`,
-  fool: `<img src="${t.up}img/jogo.webp" alt="" width="2352" height="1320">`,
 })[id];
-const next = (t, id) => { const n = ORDER[(ORDER.indexOf(id) + 1) % 4]; return `<nav class="next" aria-label="${t.next}"><a href="index.html#work">${t.all}</a><a class="big" href="${n}.html" style="--c:var(--${COLOUR[n]})"><span>${t.next}</span><b>${t[KEY[n]][0]}</b></a></nav>`; };
+const next = (t, id) => { const n = ORDER[(ORDER.indexOf(id) + 1) % ORDER.length]; return `<nav class="next" aria-label="${t.next}"><a href="index.html#work">${t.all}</a><a class="big" href="${n}.html" style="--c:var(--${COLOUR[n]})"><span>${t.next}</span><b>${t[KEY[n]][0]}</b></a></nav>`; };
 
 mkdirSync('pt', { recursive: true });
 for (const l of ['en', 'pt']) {
@@ -159,7 +156,6 @@ ${foot(l)}</body></html>
   const pages = {
     platform: chapter(t, 'platform', t.plat, 'Vue, TypeScript, Node.js, PostgreSQL, Docker', 'wait', '', map(t.plat[5]), t.plat[6]),
     proposals: chapter(t, 'proposals', t.prop, 'React, TypeScript, Supabase, Playwright, Vercel', 'go', '', `<img src="${t.up}img/propostas.webp" alt="${t.prop[5]}" width="2504" height="1280">`, t.prop[6]),
-    fool: chapter(t, 'fool', t.fool, 'TypeScript, Node.js, Claude', 'stop', `<a class="btn" href="${FOOL}">${t.fool[5]}</a><a class="btn line" href="${HUB}/fool-the-agent">${icon('GitHub')}${t.fool[6]}</a>`, `<a href="${FOOL}" aria-label="${t.fool[5]}"><img src="${t.up}img/jogo.webp" alt="${t.fool[7]}" width="2352" height="1320"></a>`),
   };
   for (const [id, html] of Object.entries(pages)) write(`${out}${id}.html`, `${head(l, id, `${t[KEY[id]][0]}, Pedro Alves`, t.short[id])}
 ${html}
@@ -175,4 +171,4 @@ ${foot(l)}<script src="${t.up}demo.js"></script>
 </body></html>
 `);
 }
-console.log('10 pages written');
+console.log('8 pages written');
